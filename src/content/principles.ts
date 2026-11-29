@@ -37,8 +37,8 @@ export const principles: Principle[] = [
   {
     id: "leverage",
     title: "Lead by multiplying.",
-    line: "A lead's output is the team's output. I write work items a volunteer can finish, review fast, and only merge what I've seen run.",
-    proof: [{ role: "saayam", note: "28 engineers built on his work items or shipped through his reviews" }],
+    line: "A lead's output is the team's output. I write work items a volunteer can finish, review fast, and merge only what I've seen run.",
+    proof: [{ role: "saayam", note: "28 engineers on my work items and reviews" }],
   },
   {
     id: "speed",

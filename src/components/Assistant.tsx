@@ -217,7 +217,7 @@ export function Assistant() {
               <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto px-5 py-5 text-sm leading-relaxed">
                 {turns.length === 0 && (
                   <div>
-                    <p className="text-muted">Hi, and thank you for stopping by. I answer from Sameer&apos;s real work, and I can show the evidence behind any claim. Try one:</p>
+                    <p className="text-muted">Hi, thanks for stopping by. Sameer builds AI that shows its receipts, and I do too: every answer comes from his real work, with the evidence. Try one:</p>
                     <div className="mt-4 flex flex-col gap-2">
                       {prompts.map((p) => (
                         <button key={p} onClick={() => send(p)} className="rounded-xl border border-line px-3.5 py-2.5 text-left transition hover:border-accent hover:bg-surface-2">

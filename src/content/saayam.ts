@@ -38,6 +38,10 @@ export const SEARCH = {
   org: "https://github.com/saayam-for-all",
 };
 
+/** Rewrites first-person page copy for the AI, which talks about Sameer in the third person. */
+export const third = (text: string) =>
+  text.replace(/\bI'm\b/g, "he's").replace(/\bI\b/g, "he").replace(/\bmy\b/g, "his").replace(/\bMy\b/g, "His").replace(/\bme\b/g, "him").replace(/\bmyself\b/g, "himself");
+
 export const confidenceLabel: Record<Confidence, string> = {
   verified: "Verified · public GitHub record",
   resume: "From resume · ask Sameer for details",
@@ -51,25 +55,29 @@ export const saayam = {
   title: "GenAI Lead",
   mission:
     "Saayam For All is a volunteer-run nonprofit platform that connects people who need help with volunteers who can give it. Its GenAI services sit behind the web app: Emergency Contacts, Predict Category, More Information chat, Organizations, Volunteer Skills, and Disaster Check.",
+  /** First person, shown on the page. */
+  intro:
+    "I lead the GenAI team. I pick what matters, turn production bugs and MVP features into work a volunteer can finish, and review and merge what ships. The hardest bugs I still take myself.",
+  /** Third person, used by the AI. */
   oneLiner:
     "Sameer leads the GenAI team: he sets the priorities, turns production problems and MVP features into work volunteers can own, and is the review-and-merge gate that work ships through. He also fixes the hardest problems himself.",
 
   stats: [
-    { value: "28", label: "engineers built on his work items or shipped through his reviews", href: SEARCH.reviewed },
+    { value: "28", label: "engineers built on my work items or shipped through my reviews", href: SEARCH.reviewed },
     { value: "32", label: "teammate PRs reviewed, across 22 contributors", href: SEARCH.reviewed },
-    { value: "14", label: "volunteer PRs he merged into dev after CI, deploy and live checks", href: SEARCH.merged },
+    { value: "14", label: "volunteer PRs I merged into dev, each checked on CI, deploy and the live app", href: SEARCH.merged },
     { value: "16", label: "work items scoped, 8 of them P0/P1 or MVP", href: SEARCH.issues },
-    { value: "33", label: "PRs opened by 22 volunteers against his work items", href: SEARCH.issues },
-    { value: "7.1k", label: "lines shipped in his own 9 merged PRs", href: SEARCH.authored },
+    { value: "33", label: "PRs opened by 22 volunteers against my work items", href: SEARCH.issues },
+    { value: "7.1k", label: "lines in my own 9 merged PRs", href: SEARCH.authored },
   ] satisfies ImpactStat[],
 
   /** Radius of impact, innermost first. */
   rings: [
-    { id: "self", label: "Sameer", size: "", detail: "Scopes the work, fixes the hardest production bugs, reviews and merges." },
-    { id: "team", label: "GenAI team", size: "Co-lead", detail: "Co-leads the team and its roadmap, and is now training the next group of leads." },
-    { id: "volunteers", label: "Volunteer engineers", size: "28", detail: "Engineers who built on his work items or shipped through his reviews." },
+    { id: "self", label: "Sameer", size: "", detail: "Scope the work, take the hardest production bugs, review and merge." },
+    { id: "team", label: "GenAI team", size: "Co-lead", detail: "Co-lead of the team and its roadmap. Now training the next group of leads." },
+    { id: "volunteers", label: "Volunteer engineers", size: "28", detail: "Engineers who built on my work items or shipped through my reviews." },
     { id: "partners", label: "Partner teams", size: "3", detail: "Contracts and fixes coordinated with the Webapp, Data and Database teams." },
-    { id: "people", label: "People asking for help", size: "Users", detail: "Help seekers and volunteers meet his team's work in emergency numbers, request category routing and AI chat." },
+    { id: "people", label: "People asking for help", size: "Users", detail: "Help seekers and volunteers use my team's work: emergency numbers, request routing, AI chat." },
   ] satisfies Ring[],
 
   cases: [
@@ -79,7 +87,7 @@ export const saayam = {
       title: "Emergency Contacts showed India users US numbers",
       problem: "People in India were offered 911 and 988, and the service sometimes failed with a 502.",
       did: "Rebuilt resolution so numbers stay inside the requested country, never return empty, and fail safely.",
-      outcome: "Fixed and merged; a contributor later moved the numbers to S3 with a backup copy, which he reviewed and approved.",
+      outcome: "Fixed and merged; a contributor later moved the numbers to S3 with a backup copy, which I reviewed and approved.",
       receipts: [issue(146), pr(175), pr(202), pr(229)],
       confidence: "verified",
     },

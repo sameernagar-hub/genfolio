@@ -97,7 +97,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="Leadership · Saayam For All"
               title="I lead the team that ships the AI."
-              intro="Every number below is counted from the public GitHub record and links to its receipt. Don't take my word for it: ask the AI to verify any of it."
+              intro="Every number here is counted from the public GitHub record and links to the source. Don't take my word for it. Ask the AI to verify any of it."
             />
             <Leadership />
           </section>
@@ -153,7 +153,7 @@ export default function Home() {
                 <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent-2)_25%,transparent),transparent)]" />
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Contact</p>
                 <SplitText text="Hiring for backend, full-stack, or AI?" className="mt-3 max-w-md text-3xl font-semibold tracking-tight text-balance sm:text-4xl" />
-                <p className="mt-3 max-w-md text-pretty text-muted">Email me, or grill the AI first. It&apos;s been told not to exaggerate.</p>
+                <p className="mt-3 max-w-md text-pretty text-muted">Email me, or question my AI first. It answers with evidence, or not at all.</p>
                 <div className="mt-7 flex flex-wrap gap-2">
                   <a
                     href={`mailto:${person.email}?subject=${encodeURIComponent("Opportunity for Sameer Nagar")}`}
@@ -180,7 +180,7 @@ export default function Home() {
 
           <footer className="mt-16 text-sm text-faint">
             <p>
-              Designed and built by {person.name} with Next.js, Tailwind, and Motion. No templates were harmed.{" "}
+              Designed and built by {person.name} with Next.js, Tailwind, and Motion. Same rule as all my AI: show the receipts.{" "}
               <a href="https://github.com/sameernagar-hub/genfolio" target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-fg hover:underline">
                 Genfolio source
               </a>

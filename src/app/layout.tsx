@@ -9,7 +9,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const description =
-  "Software engineer building backend systems and AI products: Spring Boot and Python microservices on AWS with Kafka, React/TypeScript, and LLM/RAG systems with evals. 5× Salesforce certified, M.S. CS.";
+  "Sameer Nagar builds AI that shows its receipts. GenAI Lead at Saayam For All; backend and AI engineer (Spring Boot, Python, Kafka, AWS, LLM/RAG with evals). Ask his AI anything, and it shows the evidence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

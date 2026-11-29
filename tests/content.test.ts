@@ -27,7 +27,7 @@ test("AI context carries the key facts and no phone number", () => {
 test("local answers: 'hire' and 'this' no longer trigger the greeting", () => {
   assert.match(localAnswer("Why should we hire Sameer?"), /Why Sameer/);
   assert.doesNotMatch(localAnswer("Compare Sameer to this role"), /^Hi,/);
-  assert.match(localAnswer("hi"), /^Hi, and thank you/);
+  assert.match(localAnswer("hi"), /^Hi, and thanks for stopping by/);
 });
 
 test("local answers route recruiter questions", () => {

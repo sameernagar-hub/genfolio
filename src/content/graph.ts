@@ -8,7 +8,7 @@ import { principles } from "./principles.ts";
 import { projects } from "./projects.ts";
 import { education, publications, thesis } from "./research.ts";
 import { roles } from "./roles.ts";
-import { confidenceLabel, saayam } from "./saayam.ts";
+import { confidenceLabel, saayam, third } from "./saayam.ts";
 import { groupLabels, skills } from "./skills.ts";
 import type { Award, Event, Org, Project, Role, Skill } from "./types.ts";
 
@@ -138,11 +138,11 @@ export function graphAsContext(): string {
   lines.push("", `## Leadership record: ${saayam.title}, ${saayam.org} (verified against public GitHub, ${saayam.asOf})`);
   lines.push(saayam.oneLiner, saayam.mission);
   lines.push("Numbers:");
-  saayam.stats.forEach((s) => lines.push(`- ${s.value} ${s.label} (${s.href})`));
+  saayam.stats.forEach((s) => lines.push(`- ${s.value} ${third(s.label)} (${s.href})`));
   lines.push("Radius of impact, innermost first:");
-  saayam.rings.forEach((r) => lines.push(`- ${r.label} (${r.size}): ${r.detail}`));
+  saayam.rings.forEach((r) => lines.push(`- ${r.label}${r.size ? ` (${r.size})` : ""}: ${third(r.detail)}`));
   lines.push("Case studies:");
-  saayam.cases.forEach((c) => lines.push(`- ${c.title}. Problem: ${c.problem} What he did: ${c.did} Outcome: ${c.outcome} Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}`));
+  saayam.cases.forEach((c) => lines.push(`- ${c.title}. Problem: ${c.problem} What he did: ${c.did} Outcome: ${third(c.outcome)} Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}`));
   lines.push("Programs he scoped (volunteers shipped them, he reviewed):");
   saayam.programs.forEach((p) => lines.push(`- ${p.name} (${p.issue.href}): ${p.status}. ${p.shipped.map((s) => `${s.label} ${s.href}`).join("; ")}`));
   lines.push("Verifiable claims, with confidence and receipts:");

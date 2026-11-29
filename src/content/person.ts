@@ -7,7 +7,7 @@ export const person = {
   role: "Software Engineer",
   headline: "I build backend systems and AI products that hold up in production.",
   subhead:
-    "Full-stack software engineer with 3+ years shipping production services: Spring Boot and Python microservices on AWS with Kafka, React and TypeScript front ends, and LLM / RAG systems with evaluation and guardrails. GenAI Lead at Saayam For All, where 28 engineers build on the work he scopes and reviews.",
+    "Full-stack software engineer with 3+ years shipping production services: Spring Boot and Python microservices on AWS with Kafka, React and TypeScript front ends, and LLM / RAG systems with evaluation and guardrails. Leads the GenAI team at Saayam For All.",
   location: "San Jose, CA · Bay Area",
   email: "nagarsam8989@gmail.com",
   resume: "/Sameer_Nagar_Resume.pdf",
@@ -22,7 +22,7 @@ export const person = {
   rotating: ["backend systems", "AI products", "teams that ship AI", "event pipelines", "Salesforce automation"],
   /** One scroll-revealed line instead of an About essay. `*word*` = accent. */
   about:
-    "I build the unglamorous half of software, the part that has to be *correct* at 3 a.m. Then I make AI *show* *its* *work*: every score cites evidence, every claim has a receipt.",
+    "I build AI that shows its *receipts*. Agents that can't lie about their work, on backends that have to be *correct* in production. This page runs on the same rule: every claim *links* *to* *its* *evidence*.",
 };
 
 export const recruiter = {
@@ -32,12 +32,12 @@ export const recruiter = {
   workAuth: "Authorized to work in the US on F-1 OPT (STEM extension eligible); will need sponsorship in the future.",
   location: "San Jose, CA · open to relocation and onsite work",
   pitch:
-    "Backend depth (Java/Spring Boot, Python, Kafka, AWS) plus shipped AI systems with tests and evals, and proven technical leadership: GenAI Lead at Saayam For All, reviewing and merging the work of 28 volunteer engineers. 5 Salesforce certifications, an M.S. in CS, and two first-place hackathon wins.",
+    "Backend depth (Java/Spring Boot, Python, Kafka, AWS) plus shipped AI systems with tests and evals, and technical leadership: GenAI Lead at Saayam For All, where 28 volunteer engineers built on his work items and reviews. 5 Salesforce certifications, an M.S. in CS, and two first-place hackathon wins.",
 };
 
 export const stats = [
   { value: "3+", label: "years shipping production software", ref: "unthinkable" },
-  { value: "28", label: "engineers led through his work items and reviews at Saayam", ref: "saayam" },
+  { value: "28", label: "engineers on my work items and reviews as GenAI Lead at Saayam", ref: "saayam" },
   { value: "99.9%", label: "uptime under SLA for 50+ enterprise clients", ref: "unthinkable" },
   { value: "5×", label: "Salesforce certified, incl. Platform Dev II", ref: "certifications" },
   { value: "2×", label: "first-place hackathon wins", ref: "awards" },

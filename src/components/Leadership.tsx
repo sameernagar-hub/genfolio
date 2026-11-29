@@ -24,14 +24,14 @@ export function Leadership() {
           <div className="pointer-events-none absolute -top-32 -right-28 size-80 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_22%,transparent),transparent)]" />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--ok)_40%,var(--line))] bg-[color-mix(in_oklab,var(--ok)_12%,transparent)] px-2.5 py-1 font-mono text-[11px] text-fg">
-              <ShieldCheck className="size-3.5 text-ok" /> Verified on GitHub · {saayam.asOf}
+              <ShieldCheck className="size-3.5 text-ok" /> Counted from GitHub · {saayam.asOf}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">Jul 2026 – Present</span>
           </div>
           <h3 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
             {saayam.title}, <span className="text-gradient">{saayam.org}</span>
           </h3>
-          <p className="mt-3 max-w-2xl text-pretty text-fg/90">{saayam.oneLiner}</p>
+          <p className="mt-3 max-w-2xl text-pretty text-fg/90">{saayam.intro}</p>
           <p className="mt-3 max-w-2xl text-sm text-pretty text-muted">{saayam.mission}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <button
@@ -70,7 +70,7 @@ export function Leadership() {
       <Reveal>
         <div className="@container rounded-3xl border border-line bg-surface p-5 sm:p-7">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Radius of impact</p>
-          <p className="mt-2 text-sm text-muted">From one lead to the people the platform serves. Hover or tap a ring.</p>
+          <p className="mt-2 text-sm text-muted">From me to the people the platform serves. Hover or tap a ring.</p>
           <div className="mt-5 grid items-center gap-6 @xl:grid-cols-[minmax(0,220px)_1fr]">
             <svg viewBox="0 0 240 240" className="mx-auto w-full max-w-[220px]" role="img" aria-label="Concentric rings from Sameer out to the people the platform serves">
               {[...rings].reverse().map((r, ri) => {
@@ -124,7 +124,7 @@ export function Leadership() {
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="text-sm font-medium">{r.label}</span>
+                          <span className="text-sm font-medium">{r.id === "self" ? "Me" : r.label}</span>
                           {r.size && <span className="font-mono text-[11px] text-accent">{r.size}</span>}
                         </span>
                         <span className="mt-0.5 block text-xs text-pretty text-muted">{r.detail}</span>
@@ -154,7 +154,7 @@ export function Leadership() {
                 {(
                   [
                     ["Problem", c.problem],
-                    ["What he did", c.did],
+                    ["What I did", c.did],
                     ["Outcome", c.outcome],
                   ] as const
                 ).map(([k, v]) => (
@@ -176,12 +176,12 @@ export function Leadership() {
         ))}
       </div>
 
-      {/* Programs he scoped, and what volunteers shipped under them */}
+      {/* Programs I scoped, and what volunteers shipped under them */}
       <Reveal>
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="border-b border-line px-5 py-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Programs he scoped</p>
-            <p className="mt-1 text-sm text-muted">Each started as a work item he wrote; volunteers shipped it, and he reviewed it.</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Programs I scoped</p>
+            <p className="mt-1 text-sm text-muted">Each one started as a work item I wrote. Volunteers built it; I reviewed it.</p>
           </div>
           <ul className="divide-y divide-line">
             {saayam.programs.map((p) => (
