@@ -12,7 +12,7 @@ export type Provider = {
   stream: (args: { system: string; history: ChatTurn[]; message: string; signal: AbortSignal }) => AsyncGenerator<string>;
 };
 
-const MAX_TOKENS = 500;
+const MAX_TOKENS = 1100;
 const TEMPERATURE = 0.4;
 
 /** Yields the `data:` payload of each server-sent event in a response body. */
@@ -78,7 +78,8 @@ function gemini(key: string, model: string): Provider {
               ...history.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })),
               { role: "user", parts: [{ text: message }] },
             ],
-            generationConfig: { temperature: TEMPERATURE, maxOutputTokens: MAX_TOKENS },
+            // Thinking would spend the output budget before the answer starts; chat answers come from the profile, not reasoning.
+            generationConfig: { temperature: TEMPERATURE, maxOutputTokens: MAX_TOKENS, thinkingConfig: { thinkingBudget: 0 } },
           }),
         },
       );
