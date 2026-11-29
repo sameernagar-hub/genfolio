@@ -10,10 +10,17 @@ type Turn = { role: "user" | "assistant"; content: string };
 const STORAGE = "genfolio.chat";
 const JD_HINT = "Paste the job description here…";
 
-/** Tiny, safe markdown: **bold**, "- " bullets, bare URLs and /paths as links. No HTML injection. */
+/** Tiny, safe markdown: **bold**, [label](url), "- " bullets, bare URLs and /paths as links. No HTML injection. */
 function renderInline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|(?<=\s|^)_[^_\n]+_(?=\s|$|[.,])|https?:\/\/[^\s)]+|(?<=\s|^)\/[\w.-]+\.pdf)/g);
+  const parts = text.split(/(\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|(?<=\s|^)_[^_\n]+_(?=\s|$|[.,])|https?:\/\/[^\s)]+|(?<=\s|^)\/[\w.-]+\.pdf)/g);
   return parts.map((p, i) => {
+    const link = p.match(/^\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (link)
+      return (
+        <a key={i} href={link[2]} target="_blank" rel="noreferrer" className="text-accent underline-offset-2 hover:underline">
+          {link[1]}
+        </a>
+      );
     if (/^\*\*[^*]+\*\*$/.test(p)) return <strong key={i} className="font-semibold text-fg">{p.slice(2, -2)}</strong>;
     if (/^_[^_]+_$/.test(p)) return <em key={i} className="text-faint">{p.slice(1, -1)}</em>;
     if (/^(https?:\/\/|\/)/.test(p))
@@ -210,7 +217,7 @@ export function Assistant() {
               <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto px-5 py-5 text-sm leading-relaxed">
                 {turns.length === 0 && (
                   <div>
-                    <p className="text-muted">Hi! I answer from Sameer&apos;s real experience and projects, with links. Try one:</p>
+                    <p className="text-muted">Hi, and thank you for stopping by. I answer from Sameer&apos;s real work, and I can show the evidence behind any claim. Try one:</p>
                     <div className="mt-4 flex flex-col gap-2">
                       {prompts.map((p) => (
                         <button key={p} onClick={() => send(p)} className="rounded-xl border border-line px-3.5 py-2.5 text-left transition hover:border-accent hover:bg-surface-2">

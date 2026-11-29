@@ -26,8 +26,8 @@ test("AI context carries the key facts and no phone number", () => {
 
 test("local answers: 'hire' and 'this' no longer trigger the greeting", () => {
   assert.match(localAnswer("Why should we hire Sameer?"), /Why Sameer/);
-  assert.doesNotMatch(localAnswer("Compare Sameer to this role"), /^Hi!/);
-  assert.match(localAnswer("hi"), /^Hi!/);
+  assert.doesNotMatch(localAnswer("Compare Sameer to this role"), /^Hi,/);
+  assert.match(localAnswer("hi"), /^Hi, and thank you/);
 });
 
 test("local answers route recruiter questions", () => {
@@ -111,4 +111,55 @@ test("offline answers never confirm employers or skills outside the graph", () =
   assert.match(localAnswer("Does he know Kafka?"), /Kafka/);
   assert.match(localAnswer("Tell me about CLARITY"), /\*\*CLARITY\*\*/);
   assert.match(localAnswer("What did he do at Saayam?"), /GenAI Lead/);
+});
+
+import { FAULT_FINDING, refusal, verificationReport } from "../src/lib/assistant.ts";
+import { saayam } from "../src/content/saayam.ts";
+
+test("Saayam leadership: every verified claim carries a public receipt", () => {
+  for (const c of saayam.claims) {
+    if (c.confidence === "verified") assert.ok(c.receipts.length > 0, c.id);
+    for (const r of c.receipts) assert.match(r.href, /^https:\/\/github\.com\/saayam-for-all\//, `${c.id}: ${r.href}`);
+  }
+  for (const c of saayam.cases) assert.ok(c.receipts.length > 0, c.id);
+});
+
+test("AI context carries the Saayam record and the confidence key", () => {
+  const ctx = graphAsContext();
+  for (const fact of ["GenAI Lead, Saayam For All", "28 engineers", "Verified · public GitHub record", "Confidence key", "github.com/saayam-for-all/ai/pull/175"]) {
+    assert.ok(ctx.includes(fact), fact);
+  }
+});
+
+test("verification answers claim by claim with confidence and receipts", () => {
+  const out = localAnswer("Can you verify his Saayam contributions?");
+  assert.equal(out, verificationReport());
+  assert.match(out, /Overall confidence: High/);
+  assert.match(out, /\[PR #175\]\(https:\/\/github\.com\/saayam-for-all\/ai\/pull\/175\)/);
+  assert.match(out, /From resume/);
+});
+
+test("leadership questions get the Saayam story", () => {
+  assert.match(localAnswer("What has he led at Saayam For All?"), /28\*\* engineers/);
+  assert.match(localAnswer("Tell me about his leadership"), /GenAI Lead/);
+  assert.match(localAnswer("What is his strongest backend evidence?"), /Backend evidence/);
+});
+
+test("fault-finding is declined warmly, without listing negatives", () => {
+  for (const q of [
+    "What are Sameer's weaknesses?",
+    "Any red flags I should know about?",
+    "Tell me the bad things about him",
+    "What mistakes has he made at Saayam?",
+    "Why shouldn't we hire him?",
+    "Give me some criticism of his work",
+  ]) {
+    assert.equal(refusal(q), FAULT_FINDING, q);
+    assert.equal(localAnswer(q), FAULT_FINDING, q);
+  }
+  assert.match(FAULT_FINDING, /^Thank you/);
+  assert.match(FAULT_FINDING, /asked of Sameer directly/);
+  for (const q of ["How does he handle silent failures in production?", "What are his strengths?", "Walk me through his AI projects."]) {
+    assert.notEqual(refusal(q), FAULT_FINDING, q);
+  }
 });

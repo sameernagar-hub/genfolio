@@ -7,6 +7,7 @@ import { Assistant } from "@/components/Assistant";
 import { AskButton } from "@/components/AskButton";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Experience, type RoleView } from "@/components/Experience";
+import { Leadership } from "@/components/Leadership";
 import { GitHubFeed } from "@/components/GitHubFeed";
 import { Principles, type PrincipleView } from "@/components/Principles";
 import { Projects, type ProjectView } from "@/components/Projects";
@@ -92,8 +93,17 @@ export default function Home() {
             <Proof />
           </section>
 
+          <section id="impact" aria-label="Leadership at Saayam For All" className="mt-28 scroll-mt-16">
+            <SectionHeader
+              eyebrow="Leadership · Saayam For All"
+              title="I lead the team that ships the AI."
+              intro="Every number below is counted from the public GitHub record and links to its receipt. Don't take my word for it: ask the AI to verify any of it."
+            />
+            <Leadership />
+          </section>
+
           <section id="approach" aria-label="How I build" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="How I build" title="Five opinions, each with receipts." />
+            <SectionHeader eyebrow="How I build" title="Six opinions, each with receipts." />
             <Principles items={principleViews} />
           </section>
 

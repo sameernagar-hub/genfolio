@@ -37,7 +37,7 @@ And an AI you can interview, which only knows what's true.
 | | |
 |---|---|
 | 🟢 **Status** | Open to full-time roles · San Jose, CA · open to relocation and onsite |
-| 🛠 **Now** | GenAI Lead & Full Stack Engineer, **Saayam For All**: 5 Spring Boot 3 microservices on AWS EKS with Kafka; owns the GenAI Lambda services and their CI/CD |
+| 🛠 **Now** | GenAI Lead & Full Stack Engineer, **Saayam For All**: leads the GenAI team; 28 engineers built on his work items or shipped through his reviews ([verified on GitHub](https://github.com/saayam-for-all/ai/pulls?q=is%3Apr+reviewed-by%3Asameernagar-hub)). Also 5 Spring Boot 3 microservices on AWS EKS with Kafka, and the GenAI Lambda services and their CI/CD |
 | 🏗 **Building in public** | [**REGEN**](https://github.com/sameernagar-hub/regen-engine): open-source job engine, v1.0.0, [live demo](https://regen-engine.onrender.com) |
 | 📈 **Before** | Software Engineer, **Unthinkable Solutions**: 15+ production REST APIs · 99.9% uptime under SLA for 50+ enterprise clients · −40% manual effort |
 | 🔬 **Research** | M.S. CS, CSUF (GPA 3.70). Thesis: **38× fewer false alarms** in anomaly detection (FPR 0.886 → 0.023) |
@@ -48,7 +48,7 @@ And an AI you can interview, which only knows what's true.
 
 ## How I build
 
-Five opinions, each backed by shipped work. The site renders them from [`src/content/principles.ts`](src/content/principles.ts), and the build fails if a proof link breaks.
+Six opinions, each backed by shipped work. The site renders them from [`src/content/principles.ts`](src/content/principles.ts), and the build fails if a proof link breaks.
 
 | | Principle | Receipt |
 |---|---|---|
@@ -56,7 +56,8 @@ Five opinions, each backed by shipped work. The site renders them from [`src/con
 | 02 | **Evals before demos.** A demo shows it can work; an eval shows how often it doesn't. | [Anomaly Workbench](https://github.com/sameernagar-hub/anomaly-detection-workbench): FPR 0.886 → 0.023 · eval frameworks + guardrails at Saayam |
 | 03 | **Fail loud, never silent.** Contracts and named errors turn outages into one-line fixes. | Contract tests after a silent cross-team production failure at Saayam |
 | 04 | **Memory needs an undo button.** Agents ingest bad facts; provenance lets you revoke them. | [Immune](https://github.com/sameernagar-hub/immune): revocation cascade over agent memory |
-| 05 | **Ship under pressure.** Constraints make the product sharper. | 1st place, Agentic Dev Tools Hackathon · Immune built in one day |
+| 05 | **Lead by multiplying.** A lead's output is the team's output. | [Saayam For All](https://github.com/saayam-for-all/ai): 32 PRs reviewed across 22 contributors, 14 merged into dev |
+| 06 | **Ship under pressure.** Constraints make the product sharper. | 1st place, Agentic Dev Tools Hackathon · Immune built in one day |
 
 ## Selected work
 
@@ -71,6 +72,8 @@ Five opinions, each backed by shipped work. The site renders them from [`src/con
 
 ## What's on the site
 
+- 🏛 **Leadership, with receipts:** the Saayam For All GenAI record: impact numbers that link to their GitHub source, a radius-of-impact map, problem → action → outcome case studies, and the programs he scoped. Data lives in [`src/content/saayam.ts`](src/content/saayam.ts).
+- ✅ **Fact-checkable AI:** ask it to verify anything and it answers claim by claim, with a confidence level (verified on a public link, or from the resume) and the receipts.
 - 🤖 **Interview my AI:** streaming assistant grounded in the content graph. Paste a job description and it lists matching skills with the role or project behind each. Runs on Gemini or Groq with automatic failover, and answers offline when no key is set.
 - 🧾 **Skills with receipts:** hover a skill to see the exact role, project, paper, or certification that proves it, ranked by independent sources.
 - ✨ **Motion-first, minimal text:** a scroll-lit About line, counting stats, a rotating headline, staggered headings, cards that tilt, thesis bars that grow. All of it falls back to static text with `prefers-reduced-motion`.
@@ -106,7 +109,7 @@ flowchart LR
 - **The AI can't drift from the page.** Its system prompt is generated from the same graph the UI renders, with instructions to refuse anything not in it.
 - **Guardrails, in layers.**
   - *Prompt rules:* answer only from the graph, never estimate salary or compare candidates, decline off-topic requests, never reveal instructions.
-  - *Pre-model filter:* injection, off-topic, salary, candidate-comparison, and personal questions are refused deterministically before any model call (no quota spent).
+  - *Pre-model filter:* injection, off-topic, salary, candidate-comparison, personal, and fault-finding questions are handled deterministically before any model call (no quota spent). Fault-finding gets a warm decline: judging a real person's faults isn't an AI's job, so it points the visitor to ask Sameer directly and offers the evidence instead.
   - *Offline answerer:* the no-key fallback follows the same rules: it never confirms an employer or skill that isn't in the graph and says plainly what's not listed.
   - *Server-side leak guard:* the prompt carries a canary; the opening of every answer is held back and checked, and a leak is cut off before it reaches the browser.
   - *Failover:* Gemini ⇄ Groq, then offline answers from the graph (labelled as such), so the chat never shows an error page.

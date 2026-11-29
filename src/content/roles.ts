@@ -8,15 +8,28 @@ export const roles: Role[] = [
     start: "Jul 2026",
     end: "Present",
     current: true,
-    summary: "Own the GenAI services and ship core platform microservices for a nonprofit community-help platform.",
-    impact: ["5 microservices on EKS", "First green deploy in months", "RAG + evals in prod"],
+    summary:
+      "Lead the GenAI team of a volunteer-run nonprofit that connects people who need help with volunteers: set its priorities, scope the work volunteers own, review and merge what ships, and fix the hardest production problems myself.",
+    impact: ["Leads GenAI · 28 engineers", "32 PRs reviewed · 14 merged", "P0 safety fix shipped"],
     highlights: [
+      {
+        text: "Lead the GenAI team: wrote 16 work items (8 at P0/P1 or MVP) that 22 volunteers opened 33 PRs against, and reviewed 32 teammate PRs from 22 contributors, merging 14 into dev after checking CI, the deploy, and the live app.",
+        skills: ["llm", "cicd", "testing"],
+      },
+      {
+        text: "Fixed a P0 safety bug where Emergency Contacts offered India users US numbers (911/988) and returned 502s; numbers now resolve inside the requested country and never come back empty.",
+        skills: ["python", "lambda", "reliability"],
+      },
+      {
+        text: "Made the GenAI test suite runnable for the first time, finding and fixing two router defects; it has since grown to 741 tests behind a 90% coverage gate.",
+        skills: ["testing", "python", "cicd"],
+      },
       {
         text: "Built and deployed 5 Spring Boot 3 / JDK 17 microservices with Kafka event streaming on AWS EKS, covering volunteer, request, analytics, and AI domains.",
         skills: ["java", "spring", "microservices", "kafka", "eks", "aws"],
       },
       {
-        text: "Own the GenAI services (5 AWS Lambda functions behind API Gateway) and their CI/CD; rebuilt a failing deploy pipeline into a single matrix job and shipped the first green deploy in months with 31 tests passing.",
+        text: "Own the GenAI services (5 AWS Lambda functions behind API Gateway) and their CI/CD; rebuilt a failing deploy pipeline into a single matrix job that shipped the first green deploy in months.",
         skills: ["lambda", "cicd", "testing", "python"],
       },
       {
@@ -32,7 +45,7 @@ export const roles: Role[] = [
         skills: ["react", "react-native", "typescript", "postgres", "aws"],
       },
       {
-        text: "Lead technical direction: architecture decisions, sprint planning, code review, and mentoring engineers through system design and debugging.",
+        text: "Lead technical direction: architecture decisions, the team's branching and environment model, sprint planning, and training the next group of GenAI leads.",
         skills: [],
       },
     ],

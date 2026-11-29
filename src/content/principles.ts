@@ -35,6 +35,12 @@ export const principles: Principle[] = [
     proof: [{ project: "immune", note: "revocation cascade over agent memory" }],
   },
   {
+    id: "leverage",
+    title: "Lead by multiplying.",
+    line: "A lead's output is the team's output. I write work items a volunteer can finish, review fast, and only merge what I've seen run.",
+    proof: [{ role: "saayam", note: "28 engineers built on his work items or shipped through his reviews" }],
+  },
+  {
     id: "speed",
     title: "Ship under pressure.",
     line: "Constraints make the product sharper. Some of my best work started on a hackathon clock.",

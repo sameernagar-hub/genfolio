@@ -8,6 +8,7 @@ import { principles } from "./principles.ts";
 import { projects } from "./projects.ts";
 import { education, publications, thesis } from "./research.ts";
 import { roles } from "./roles.ts";
+import { confidenceLabel, saayam } from "./saayam.ts";
 import { groupLabels, skills } from "./skills.ts";
 import type { Award, Event, Org, Project, Role, Skill } from "./types.ts";
 
@@ -134,6 +135,20 @@ export function graphAsContext(): string {
     lines.push(`### ${r.title}, ${org.name} (${org.location}), ${r.start} – ${r.end}`, r.summary);
     r.highlights.forEach((h) => lines.push(`- ${h.text}`));
   }
+  lines.push("", `## Leadership record: ${saayam.title}, ${saayam.org} (verified against public GitHub, ${saayam.asOf})`);
+  lines.push(saayam.oneLiner, saayam.mission);
+  lines.push("Numbers:");
+  saayam.stats.forEach((s) => lines.push(`- ${s.value} ${s.label} (${s.href})`));
+  lines.push("Radius of impact, innermost first:");
+  saayam.rings.forEach((r) => lines.push(`- ${r.label} (${r.size}): ${r.detail}`));
+  lines.push("Case studies:");
+  saayam.cases.forEach((c) => lines.push(`- ${c.title}. Problem: ${c.problem} What he did: ${c.did} Outcome: ${c.outcome} Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}`));
+  lines.push("Programs he scoped (volunteers shipped them, he reviewed):");
+  saayam.programs.forEach((p) => lines.push(`- ${p.name} (${p.issue.href}): ${p.status}. ${p.shipped.map((s) => `${s.label} ${s.href}`).join("; ")}`));
+  lines.push("Verifiable claims, with confidence and receipts:");
+  saayam.claims.forEach((c) => lines.push(`- [${confidenceLabel[c.confidence]}] ${c.text}${c.receipts.length ? ` Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}` : " (no public link; from his resume)"}`));
+  lines.push("", "## Confidence key", "- Verified · public link: backed by a public GitHub record, live demo, or publication link in this profile. High confidence.", "- From resume: stated on his resume and in this profile, without a public link. Medium confidence; Sameer can walk through details.", "- Anything not in this profile: not listed. Say so; never guess.");
+
   lines.push("", "## Projects");
   for (const p of projects) {
     const award = p.award ? awardOf(p.award) : undefined;
