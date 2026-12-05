@@ -65,9 +65,15 @@ export const projects: Project[] = [
     problem: "Repetitive desktop work is easy to show and tedious to script.",
     built: [
       "Co-built a native macOS app that captures desktop activity and converts it into reusable, executable automation workflows.",
+      "I wrote the computer-use-executor skill: it turns a captured runbook into a live Computer Use run, one atomic action at a time, verifying each step on screen and pausing for approval before risky actions.",
     ],
     proof: "1st Place, Agentic Dev Tools Hackathon, San Francisco",
     skills: ["python", "typescript", "swift", "rust", "gemini", "sqlite", "agents"],
+    repo: "https://github.com/kklike32/Replace-Your-Human-with-AI-Skill",
+    evidence: [
+      { label: "commit e59e065 · computer-use-executor skill", href: "https://github.com/kklike32/Replace-Your-Human-with-AI-Skill/commit/e59e065" },
+      { label: "README · hackathon winner", href: "https://github.com/kklike32/Replace-Your-Human-with-AI-Skill#readme" },
+    ],
   },
   {
     id: "anomaly",
