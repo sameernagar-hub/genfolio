@@ -73,6 +73,7 @@ export const projects: Project[] = [
     evidence: [
       { label: "commit e59e065 · computer-use-executor skill", href: "https://github.com/kklike32/Replace-Your-Human-with-AI-Skill/commit/e59e065" },
       { label: "README · hackathon winner", href: "https://github.com/kklike32/Replace-Your-Human-with-AI-Skill#readme" },
+      { label: "LinkedIn · the win", href: "https://www.linkedin.com/posts/aavonsameer_hackathon-ai-agenticai-ugcPost-7487750745786826752-tQkI/" },
     ],
   },
   {
@@ -207,6 +208,7 @@ export const projects: Project[] = [
       { label: "16b6a49 · autopilot monitor", href: "https://github.com/KrishnaJ-bit/Memory_Meets_Motion/commit/16b6a49" },
       { label: "4987d79 · Vercel deploy log", href: "https://github.com/KrishnaJ-bit/Memory_Meets_Motion/commit/4987d79" },
       { label: "all my commits", href: "https://github.com/KrishnaJ-bit/Memory_Meets_Motion/commits?author=sameernagar-hub" },
+      { label: "LinkedIn · the win", href: "https://www.linkedin.com/posts/aavonsameer_hackathon-aiagents-agenticai-share-7490528373371191296-IpTj/" },
     ],
   },
 ];
