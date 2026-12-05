@@ -29,7 +29,7 @@ export type Project = {
   name: string;
   tagline: string;
   year: string;
-  category: "AI systems" | "Platforms" | "Research" | "Hackathon";
+  category: "AI systems" | "Platforms" | "Research" | "Hackathon" | "Co-built";
   problem: string;
   built: string[];
   proof: string;
@@ -39,6 +39,7 @@ export type Project = {
   event?: string; // -> Event.id
   repo?: string;
   live?: string;
+  evidence?: Link[]; // merged PRs, commits, demos: every claim links to its proof
   featured?: boolean;
 };
 

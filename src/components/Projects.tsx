@@ -10,7 +10,7 @@ import { Spotlight } from "./ui";
 
 export type ProjectView = Project & { stackLabels: string[]; awardLabel?: string; eventLabel?: string };
 
-const filters = ["All", "AI systems", "Platforms", "Hackathon", "Research"] as const;
+const filters = ["All", "AI systems", "Platforms", "Hackathon", "Co-built", "Research"] as const;
 
 function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
   const [open, setOpen] = useState(false);
@@ -51,6 +51,17 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
         )}
 
         <p className="mt-5 font-mono text-sm text-accent-2">↳ {p.proof}</p>
+
+        {p.evidence && p.evidence.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+            <span className="text-faint">Evidence:</span>
+            {p.evidence.map((e) => (
+              <a key={e.href} href={e.href} target="_blank" rel="noreferrer" className="text-muted underline decoration-line underline-offset-2 transition hover:text-fg">
+                {e.label}
+              </a>
+            ))}
+          </p>
+        )}
 
         <AnimatePresence initial={false}>
           {open && (
