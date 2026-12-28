@@ -17,7 +17,6 @@ export const person = {
     scholar: "https://scholar.google.com/citations?user=FfTfe3gAAAAJ&hl=en",
   },
   now: "saayam", // -> Role.id
-  building: "regen", // -> Project.id, shown as "building in public"
   /** Headline keywords the sidebar cycles through. */
   rotating: ["backend systems", "AI products", "teams that ship AI", "event pipelines", "Salesforce automation"],
   /** One scroll-revealed line instead of an About essay. `*word*` = accent. */
@@ -28,7 +27,7 @@ export const person = {
 export const recruiter = {
   targetRoles: ["Software Engineer (Backend / Full-Stack)", "AI / LLM Engineer", "Salesforce Developer"],
   availability: "Open to full-time roles, available now",
-  workAuthShort: "US work authorized · F-1 OPT, STEM eligible",
+  workAuthShort: "Authorized to work now on F-1 OPT, STEM eligible · sponsorship needed later",
   workAuth: "Authorized to work in the US on F-1 OPT (STEM extension eligible); will need sponsorship in the future.",
   location: "San Jose, CA · open to relocation and onsite work",
   pitch:
@@ -41,7 +40,7 @@ export const stats = [
   { value: "99.9%", label: "uptime under SLA for 50+ enterprise clients", ref: "unthinkable" },
   { value: "5×", label: "Salesforce certified, incl. Platform Dev II", ref: "certifications" },
   { value: "2×", label: "first-place hackathon wins", ref: "awards" },
-  { value: "38×", label: "fewer false alarms in my M.S. thesis (FPR 0.886 → 0.023)", ref: "anomaly" },
+  { value: "38×", label: "fewer false alarms on my M.S. thesis benchmark (FPR 0.886 → 0.023)", ref: "anomaly" },
 ];
 
 export const prompts = [
@@ -50,6 +49,8 @@ export const prompts = [
   "Verify his Saayam contributions with evidence.",
   "What is his strongest backend evidence?",
   "Walk me through his AI projects.",
+  "Did he build these alone, or with a team?",
+  "Did AI write his code?",
   "Is he a fit for a Salesforce developer role?",
   "What is his work authorization?",
 ];

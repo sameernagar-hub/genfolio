@@ -55,12 +55,12 @@ export function Principles({ items }: { items: PrincipleView[] }) {
                       href={pr.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs transition hover:border-accent"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs transition hover:border-accent"
                     >
                       {body}
                     </a>
                   ) : (
-                    <span key={pr.label + pr.note} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs">
+                    <span key={pr.label + pr.note} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs">
                       {body}
                     </span>
                   );

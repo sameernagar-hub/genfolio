@@ -30,6 +30,8 @@ export type Project = {
   tagline: string;
   year: string;
   category: "AI systems" | "Platforms" | "Research" | "Hackathon" | "Co-built";
+  mine: string; // what Sameer built, starting with the verb; leads the card
+  hard: string; // the hardest problem in it
   problem: string;
   built: string[];
   proof: string;
@@ -40,7 +42,7 @@ export type Project = {
   repo?: string;
   live?: string;
   evidence?: Link[]; // merged PRs, commits, demos: every claim links to its proof
-  featured?: boolean;
+  team?: string; // set when the work is co-built; shown on the page and told to the AI
 };
 
 export type Award = { id: string; title: string; event: string; year: string }; // event -> Event.id
@@ -59,5 +61,9 @@ export type Thesis = {
   education: string; // -> Education.id
   project: string; // -> Project.id
   result: string;
+  question: string;
+  method: string[];
+  limits: string[];
+  next: string[]; // open questions, never results
   skills: string[];
 };

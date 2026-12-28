@@ -40,7 +40,7 @@ export function SkillGraph({ skills }: { skills: SkillView[] }) {
                     onClick={() => setActive(s.id)}
                     onMouseEnter={() => setActive(s.id)}
                     aria-pressed={on}
-                    className={`group flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${
+                    className={`group flex items-center gap-2 min-h-10 rounded-full border px-3 py-1.5 text-sm transition ${
                       on ? "border-accent bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-fg" : "border-line text-muted hover:border-faint hover:text-fg"
                     }`}
                   >

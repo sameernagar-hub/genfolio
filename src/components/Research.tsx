@@ -32,9 +32,27 @@ function FprChart() {
         <span className="font-mono text-5xl font-semibold tracking-tight text-accent-2">
           <CountUp value="38×" />
         </span>
-        <span className="pb-1.5 text-sm text-muted">fewer false alarms, at 0.847 accuracy, across hosts and drift.</span>
+        <span className="pb-1.5 text-sm text-muted">fewer false alarms on the shifted benchmark log, at 0.847 accuracy. The baseline scored 0.271.</span>
       </div>
     </figure>
+  );
+}
+
+function ThesisList({ title, items, ordered }: { title: string; items: string[]; ordered?: boolean }) {
+  return (
+    <div className="mt-6">
+      <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{title}</h4>
+      <ul className="mt-3 space-y-2.5">
+        {items.map((text, i) => (
+          <li key={text}>
+            <Reveal delay={i * 0.07} className="flex gap-3 text-sm">
+              {ordered ? <span className="font-mono text-xs leading-5 text-accent">{i + 1}</span> : <span className="mt-2 size-1 shrink-0 rounded-full bg-accent" />}
+              <span className="text-pretty text-muted">{text}</span>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -45,13 +63,18 @@ export function Research() {
         <article className="rounded-2xl border border-line bg-surface p-6">
           <p className="font-mono text-xs text-faint">M.S. Thesis · CSUF · 2026</p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-balance">{thesis.title}</h3>
-          <p className="mt-2 text-sm text-pretty text-muted">A detector that cries wolf gets muted. This one mostly doesn&apos;t.</p>
+          <p className="mt-3 text-pretty text-muted">{thesis.question}</p>
+          <ThesisList title="How it works" items={thesis.method} ordered />
           <FprChart />
+          <div className="grid gap-x-6 sm:grid-cols-2">
+            <ThesisList title="Limits" items={thesis.limits} />
+            <ThesisList title="Next questions, not yet answered" items={thesis.next} />
+          </div>
           <a
             href="https://github.com/sameernagar-hub/anomaly-detection-workbench"
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+            className="mt-5 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
           >
             Code: Anomaly Detection Workbench <ArrowUpRight className="size-3.5" />
           </a>

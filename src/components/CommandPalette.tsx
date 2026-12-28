@@ -1,11 +1,12 @@
 "use client";
 
 import { Command } from "cmdk";
-import { ArrowDownToLine, AtSign, FileSearch, Hash, Moon, Sparkles } from "lucide-react";
+import { ArrowDownToLine, AtSign, FileSearch, Hash, Mail, Moon, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { person } from "@/content/person";
 import type { Project } from "@/content/types";
 import { sections } from "@/lib/site";
+import { openContact } from "./ContactDialog";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { askAssistant } from "./ui";
 
@@ -33,7 +34,7 @@ export function CommandPalette({ projects }: { projects: Pick<Project, "id" | "n
     setTimeout(fn, 50);
   };
 
-  const item = "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted data-[selected=true]:bg-surface-2 data-[selected=true]:text-fg";
+  const item = "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 min-h-11 text-sm text-muted data-[selected=true]:bg-surface-2 data-[selected=true]:text-fg";
 
   return (
     <Command.Dialog
@@ -52,6 +53,9 @@ export function CommandPalette({ projects }: { projects: Pick<Project, "id" | "n
           </Command.Item>
           <Command.Item className={item} onSelect={() => run(() => askAssistant("__jd__"))}>
             <FileSearch className="size-4" /> Match a job description
+          </Command.Item>
+          <Command.Item className={item} value="Contact Sameer email reach" onSelect={() => run(openContact)}>
+            <Mail className="size-4" /> Contact Sameer
           </Command.Item>
           <Command.Item className={item} onSelect={() => run(() => window.open(person.resume, "_blank"))}>
             <ArrowDownToLine className="size-4" /> Open resume (PDF)
@@ -83,9 +87,10 @@ export function CommandPalette({ projects }: { projects: Pick<Project, "id" | "n
         </Command.Group>
         <Command.Group heading="Projects" className="px-1 text-xs text-faint [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
           {projects.map((p) => (
-            <Command.Item key={p.id} value={`${p.name} ${p.tagline}`} className={item} onSelect={() => run(() => window.open(p.live ?? p.repo ?? `#work`, "_blank"))}>
+            <Command.Item key={p.id} value={`${p.name} ${p.tagline}`} className={item} onSelect={() => run(() => window.open(p.live ?? (p.repo ? `${p.repo}#readme` : "#work"), "_blank"))}>
               <span className="w-4 text-center font-mono text-xs">↗</span>
               <span className="text-fg">{p.name}</span>
+              {p.live && <span className="rounded-full bg-[color-mix(in_oklab,var(--ok)_14%,transparent)] px-2 py-0.5 text-[11px] text-fg">Live</span>}
               <span className="truncate text-faint">{p.tagline}</span>
             </Command.Item>
           ))}

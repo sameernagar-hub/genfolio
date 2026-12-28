@@ -36,11 +36,11 @@ export function Leadership() {
           <div className="mt-6 flex flex-wrap gap-2">
             <button
               onClick={() => askAssistant("Verify Sameer's Saayam For All leadership claims with evidence.")}
-              className="flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:opacity-90"
+              className="flex min-h-10 items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:opacity-90"
             >
               <Sparkles className="size-4" /> Ask my AI to verify this
             </button>
-            <a href={saayam.repo} {...ext} className="flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:bg-surface-2">
+            <a href={saayam.repo} {...ext} className="flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:bg-surface-2">
               The GitHub record <ArrowUpRight className="size-3.5" />
             </a>
           </div>
@@ -145,7 +145,7 @@ export function Leadership() {
             <Spotlight className="flex h-full flex-col p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] px-2.5 py-0.5 font-mono text-[11px] text-accent">{c.tag}</span>
-                <span title={confidenceLabel[c.confidence]} className="flex items-center gap-1 font-mono text-[10px] text-faint">
+                <span title={confidenceLabel[c.confidence]} className="flex items-center gap-1 font-mono text-[11px] text-faint">
                   <BadgeCheck className="size-3.5 text-ok" /> verified
                 </span>
               </div>
@@ -159,14 +159,14 @@ export function Leadership() {
                   ] as const
                 ).map(([k, v]) => (
                   <div key={k}>
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-faint">{k}</dt>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-faint">{k}</dt>
                     <dd className="text-pretty text-muted">{v}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
                 {c.receipts.map((r) => (
-                  <a key={r.href} href={r.href} {...ext} className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted transition hover:border-accent hover:text-fg">
+                  <a key={r.href} href={r.href} {...ext} className="inline-flex min-h-10 items-center rounded-md border border-line bg-surface-2 px-2.5 py-0.5 font-mono sm:min-h-7 text-[11px] text-muted transition hover:border-accent hover:text-fg">
                     ↗ {r.label}
                   </a>
                 ))}
@@ -189,7 +189,7 @@ export function Leadership() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">
                     {p.name}{" "}
-                    <a href={p.issue.href} {...ext} className="font-mono text-xs text-accent hover:underline">
+                    <a href={p.issue.href} {...ext} className="inline-flex min-h-10 items-center font-mono text-xs text-accent hover:underline sm:min-h-7">
                       {p.issue.label}
                     </a>
                   </p>
@@ -198,7 +198,7 @@ export function Leadership() {
                 {p.shipped.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 sm:max-w-[55%] sm:justify-end">
                     {p.shipped.map((s) => (
-                      <a key={s.href} href={s.href} {...ext} className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted transition hover:text-fg">
+                      <a key={s.href} href={s.href} {...ext} className="inline-flex min-h-10 items-center rounded-md bg-surface-2 px-2.5 py-0.5 font-mono sm:min-h-7 text-[11px] text-muted transition hover:text-fg">
                         {s.label}
                       </a>
                     ))}

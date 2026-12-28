@@ -201,15 +201,15 @@ export function Assistant() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">Genfolio AI · Ask about Sameer</p>
                   <p className="text-xs text-muted">
-                    Grounded in his portfolio. {mode === "local" ? "Quick answers from the portfolio." : "Live AI, no invented facts."}
+                    {mode === "local" ? "Quick answers from his portfolio." : "Answers from his portfolio, with links to check."}
                   </p>
                 </div>
                 {turns.length > 0 && (
-                  <button onClick={() => setTurns([])} aria-label="Clear conversation" className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
+                  <button onClick={() => setTurns([])} aria-label="Clear conversation" className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
                     <RotateCcw className="size-4" />
                   </button>
                 )}
-                <button onClick={() => setOpen(false)} aria-label="Close assistant" className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
+                <button onClick={() => setOpen(false)} aria-label="Close assistant" className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
                   <X className="size-4" />
                 </button>
               </div>
@@ -279,14 +279,14 @@ export function Assistant() {
                     maxLength={4000}
                     placeholder={placeholder}
                     aria-label="Message"
-                    className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
+                    className="max-h-40 min-h-10 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
                   />
                   {busy ? (
-                    <button type="button" onClick={() => abort.current?.abort()} aria-label="Stop" className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface-2">
+                    <button type="button" onClick={() => abort.current?.abort()} aria-label="Stop" className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2">
                       <Square className="size-3.5" />
                     </button>
                   ) : (
-                    <button type="submit" disabled={!input.trim()} aria-label="Send" className="grid size-9 shrink-0 place-items-center rounded-xl bg-fg text-bg transition disabled:opacity-30">
+                    <button type="submit" disabled={!input.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-xl bg-fg text-bg transition disabled:opacity-30">
                       <ArrowUp className="size-4" />
                     </button>
                   )}

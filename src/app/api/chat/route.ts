@@ -1,4 +1,4 @@
-import { BUSY_NOTE, leaks, localAnswer, REFUSE_INSTRUCTIONS, refusal, SYSTEM_INSTRUCTION, type ChatTurn } from "@/lib/assistant";
+import { BUSY_NOTE, isInjection, leaks, localAnswer, REFUSE_INSTRUCTIONS, refusal, SYSTEM_INSTRUCTION, type ChatTurn } from "@/lib/assistant";
 import { answerCache } from "@/lib/cache";
 import { providers } from "@/lib/llm";
 import { checkRate, clientKey } from "@/lib/rate-limit";
@@ -31,6 +31,8 @@ export async function POST(req: Request) {
   const history: ChatTurn[] = Array.isArray(body.history)
     ? body.history
         .filter((t): t is ChatTurn => !!t && typeof t === "object" && typeof (t as ChatTurn).content === "string")
+        // The browser sends the history, so a planted turn gets the same check as a new message.
+        .filter((t) => !isInjection(t.content))
         .slice(-MAX_HISTORY)
         .map((t) => ({ role: t.role === "assistant" ? "assistant" : "user", content: t.content.slice(0, 1500) }))
     : [];

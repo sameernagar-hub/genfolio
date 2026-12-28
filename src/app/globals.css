@@ -28,7 +28,7 @@
   --line: rgb(15 15 20 / 0.09);
   --fg: #0b0b0f;
   --muted: #55555f;
-  --faint: #8a8a94;
+  --faint: #6c6c77;
   --accent: #5b5bf6;
   --accent-2: #0ea5a4;
   --ok: #16a34a;
@@ -42,7 +42,7 @@
   --line: rgb(255 255 255 / 0.08);
   --fg: #f4f4f6;
   --muted: #a1a1ad;
-  --faint: #6b6b78;
+  --faint: #888896;
   --accent: #8b8bff;
   --accent-2: #2dd4bf;
   --ok: #4ade80;
@@ -118,6 +118,29 @@ html:not(.hydrated) [style*="opacity:0"] {
 @media (prefers-reduced-motion: reduce) {
   [data-rise] { animation: none; }
 }
+
+/* Small labels that still get a 40px touch area. */
+.tap { position: relative; }
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 40px;
+  transform: translateY(-50%);
+}
+
+/* Contact popup: fades and lifts in; reduced motion collapses the timing below. */
+.contact-dialog {
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+}
+.contact-dialog[open] { opacity: 1; transform: none; }
+@starting-style {
+  .contact-dialog[open] { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+.contact-dialog::backdrop { background: rgb(0 0 0 / 0.45); backdrop-filter: blur(4px); }
+html:has(.contact-dialog[open]) { overflow: hidden; }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }

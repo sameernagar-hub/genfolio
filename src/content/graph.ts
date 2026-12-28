@@ -8,6 +8,7 @@ import { principles } from "./principles.ts";
 import { projects } from "./projects.ts";
 import { education, publications, thesis } from "./research.ts";
 import { roles } from "./roles.ts";
+import { straightAnswers } from "./answers.ts";
 import { confidenceLabel, saayam, third } from "./saayam.ts";
 import { groupLabels, skills } from "./skills.ts";
 import type { Award, Event, Org, Project, Role, Skill } from "./types.ts";
@@ -60,7 +61,6 @@ export function validate(): void {
   need(projectById, thesis.project, "thesis");
   thesis.skills.forEach((s) => need(skillById, s, "thesis"));
   need(roleById, person.now, "person.now");
-  need(projectById, person.building, "person.building");
   for (const p of principles) {
     for (const proof of p.proof) {
       if (proof.project) need(projectById, proof.project, `principle ${p.id}`);
@@ -81,6 +81,12 @@ export const awardOf = (id: string): (Award & { eventNode: Event }) | undefined 
 };
 export const eventOf = (id: string) => eventById.get(id);
 export const educationOrg = (id: string) => orgById.get(id)!;
+
+/** Where a project card leads: the live site, or the README when there is no live site. */
+export const projectHref = (p: Project): string | undefined => p.live ?? (p.repo && `${p.repo}#readme`);
+
+/** Projects with a public link that opens the running thing. Counts on the page come from here. */
+export const liveProjects: Project[] = projects.filter((p) => p.live);
 
 /** Projects a role produced: explicit edges from either side. */
 export const projectsForRole = (roleId: string): Project[] =>
@@ -149,26 +155,32 @@ export function graphAsContext(): string {
   saayam.claims.forEach((c) => lines.push(`- [${confidenceLabel[c.confidence]}] ${c.text}${c.receipts.length ? ` Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}` : " (no public link; from his resume)"}`));
   lines.push("", "## Confidence key", "- Verified · public link: backed by a public GitHub record, live demo, or publication link in this profile. High confidence.", "- From resume: stated on his resume and in this profile, without a public link. Medium confidence; Sameer can walk through details.", "- Anything not in this profile: not listed. Say so; never guess.");
 
-  lines.push("", "## Projects");
+  lines.push("", `## Projects (${projects.length} total, ${liveProjects.length} with a live demo: ${liveProjects.map((p) => p.name).join(", ")})`);
   for (const p of projects) {
     const award = p.award ? awardOf(p.award) : undefined;
     lines.push(`### ${p.name} (${p.year}) — ${p.tagline}`);
     p.built.forEach((b) => lines.push(`- ${b}`));
     lines.push(`Proof: ${p.proof}`);
+    lines.push(p.team ? `Credit: co-built, ${p.team}` : "Credit: his own project");
+    lines.push(`Sameer's part: ${p.mine}`, `Hardest problem: ${p.hard}`);
     if (award) lines.push(`Award: ${award.title}, ${award.eventNode.name}`);
     lines.push(`Stack: ${p.skills.map((s) => skillById.get(s)!.label).join(", ")}`);
     if (p.repo) lines.push(`Repo: ${p.repo}`);
-    if (p.live) lines.push(`Live: ${p.live}`);
+    lines.push(p.live ? `Live: ${p.live}` : "Live: no public demo on file");
+    p.evidence?.forEach((e) => lines.push(`Evidence: ${e.label} ${e.href}`));
   }
   lines.push("", "## Education");
-  for (const e of education) lines.push(`- ${e.degree}, ${orgById.get(e.org)!.name}, ${e.years}, ${e.detail}`);
+  for (const e of education) lines.push(`- ${e.degree}, ${orgById.get(e.org)!.name}, ${e.years} (completed, not a current student), ${e.detail}`);
   lines.push(`- M.S. thesis: ${thesis.title}. ${thesis.result}`);
+  lines.push(`  Question: ${thesis.question}`, `  Method: ${thesis.method.join(" ")}`, `  Limits (read from the public code for this portfolio, not quoted from the thesis): ${thesis.limits.join(" ")}`, `  Open questions (not results): ${thesis.next.join(" ")}`);
   lines.push("", "## Publications");
   publications.forEach((p) => lines.push(`- ${p.title}. ${p.venue}, ${p.date}. ${p.href}`));
   lines.push("", "## Certifications", `- Salesforce: ${certifications.map((c) => c.name).join(", ")}`);
   lines.push("", "## Awards");
   awards.forEach((a) => lines.push(`- ${a.title}, ${eventById.get(a.event)!.name}${a.year ? ` (${a.year})` : ""}`));
   lines.push("", "## Skills (most evidenced first)", rankedSkills.map((s) => s.label).join(", "));
+  lines.push("", "## Straight answers (use these facts when the question comes up)");
+  straightAnswers.forEach((a) => lines.push(`### ${a.topic}`, a.answer));
   return lines.join("\n");
 }
 

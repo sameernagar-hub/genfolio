@@ -1,11 +1,12 @@
 import { ArrowDownToLine, ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import {
-  awardOf, eventOf, evidenceBySkill, orgOf, person, principles, projectOf, projects, projectsForRole, rankedSkills, roleOf, roles, skillOf,
+  awardOf, eventOf, evidenceBySkill, liveProjects, orgOf, person, principles, projectHref, projectOf, projects, projectsForRole, rankedSkills, roleOf, roles, skillOf,
 } from "@/content/graph";
 import { groupLabels } from "@/content/skills";
 import { Assistant } from "@/components/Assistant";
 import { AskButton } from "@/components/AskButton";
 import { CommandPalette } from "@/components/CommandPalette";
+import { ContactButton, ContactDialog } from "@/components/ContactDialog";
 import { Experience, type RoleView } from "@/components/Experience";
 import { Leadership } from "@/components/Leadership";
 import { GitHubFeed } from "@/components/GitHubFeed";
@@ -15,7 +16,7 @@ import { Proof } from "@/components/Proof";
 import { Research } from "@/components/Research";
 import { Sidebar } from "@/components/Sidebar";
 import { SkillGraph, type SkillView } from "@/components/SkillGraph";
-import { ScrollProgress, ScrollWords, SplitText } from "@/components/motion";
+import { MotionRoot, ScrollProgress, ScrollWords, SplitText } from "@/components/motion";
 import { CopyButton, Hydrated, Reveal, SectionHeader } from "@/components/ui";
 
 // Re-render at most hourly so the GitHub feed stays fresh without an API call per visit.
@@ -42,11 +43,9 @@ export default function Home() {
     proof: p.proof.map((pr) => {
       const proj = pr.project ? projectOf(pr.project) : undefined;
       const role = pr.role ? roleOf(pr.role) : undefined;
-      return { label: proj?.name ?? (role ? orgOf(role).name : ""), note: pr.note, href: proj ? (proj.live ?? proj.repo) : undefined };
+      return { label: proj?.name ?? (role ? orgOf(role).name : ""), note: pr.note, href: proj ? projectHref(proj) : undefined };
     }),
   }));
-
-  const building = projectOf(person.building)!;
 
   const roleViews: RoleView[] = roles.filter((r) => r.timeline !== false).map((r) => {
     const org = orgOf(r);
@@ -63,7 +62,7 @@ export default function Home() {
       impact: r.impact,
       highlights: r.highlights.map((h) => h.text),
       stack,
-      projects: projectsForRole(r.id).map((p) => ({ name: p.name, href: p.live ?? p.repo })),
+      projects: projectsForRole(r.id).map((p) => ({ name: p.name, href: projectHref(p) })),
     };
   });
 
@@ -72,7 +71,7 @@ export default function Home() {
     .map((s) => ({ id: s.id, label: s.label, group: s.groupLabel, weight: s.weight, evidence: evidenceBySkill.get(s.id)! }));
 
   return (
-    <>
+    <MotionRoot>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-fg focus:px-3 focus:py-2 focus:text-bg">
         Skip to content
       </a>
@@ -82,7 +81,7 @@ export default function Home() {
       <div className="pointer-events-none fixed -top-48 -left-40 -z-10 h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_18%,transparent),transparent)] blur-2xl" />
 
       <div className="mx-auto min-h-dvh max-w-6xl px-5 sm:px-8 lg:flex lg:justify-between lg:gap-12 lg:px-10">
-        <Sidebar nowLabel={nowLabel} building={{ name: building.name, href: building.live ?? building.repo! }} />
+        <Sidebar nowLabel={nowLabel} liveCount={liveProjects.length} />
 
         <main id="main" className="pb-28 lg:w-[54%] lg:py-20">
           <section id="about" aria-label="About" className="scroll-mt-16">
@@ -111,7 +110,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="Selected work"
               title="Things you can click."
-              intro="Live demos where possible. Tap a card for the build."
+              intro={`${liveProjects.length} of these ${projects.length} are live, so open one. Some run on free hosting and need a moment to wake.`}
             />
             <Projects items={projectViews} />
           </section>
@@ -120,7 +119,7 @@ export default function Home() {
             <SectionHeader eyebrow="Experience" title="Where the numbers came from." intro="Every number on this page came from one of these." />
             <Experience roles={roleViews} />
             <Reveal className="mt-6">
-              <a href={person.resume} download className="inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
+              <a href={person.resume} download className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
                 <ArrowDownToLine className="size-4" /> Download the one-page resume
               </a>
             </Reveal>
@@ -138,7 +137,7 @@ export default function Home() {
           </section>
 
           <section id="research" aria-label="Research" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Research" title="The part where I had to prove it." intro="One number that matters, and two papers." />
+            <SectionHeader eyebrow="Research" title="The part where I had to prove it." intro="A thesis with its limits written down, and two published papers." />
             <Research />
           </section>
 
@@ -157,23 +156,18 @@ export default function Home() {
                 <div className="mt-7 flex flex-wrap gap-2">
                   <a
                     href={`mailto:${person.email}?subject=${encodeURIComponent("Opportunity for Sameer Nagar")}`}
-                    className="flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90"
+                    className="flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90 active:scale-[0.98]"
                   >
                     <Mail className="size-4" /> {person.email}
                   </a>
                   <AskButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
                     <Sparkles className="size-4" /> Interview my AI
                   </AskButton>
-                  <a
-                    href={person.links.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2"
-                  >
-                    LinkedIn <ArrowUpRight className="size-3.5" />
-                  </a>
+                  <ContactButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
+                    More ways to reach me <ArrowUpRight className="size-3.5" />
+                  </ContactButton>
                 </div>
-                <CopyButton value={person.email} label="copy email" className="mt-4 flex items-center gap-1.5 font-mono text-xs text-muted transition hover:text-fg" />
+                <CopyButton value={person.email} label="copy email" className="mt-2 flex min-h-10 items-center gap-1.5 font-mono text-xs text-muted transition hover:text-fg" />
               </div>
             </Reveal>
           </section>
@@ -192,6 +186,7 @@ export default function Home() {
 
       <Assistant />
       <CommandPalette projects={projects.map(({ id, name, tagline, live, repo }) => ({ id, name, tagline, live, repo }))} />
-    </>
+      <ContactDialog />
+    </MotionRoot>
   );
 }

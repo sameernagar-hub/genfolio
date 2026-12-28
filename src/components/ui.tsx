@@ -65,7 +65,7 @@ export function ThemeToggle() {
     <button
       onClick={flip}
       aria-label={`Switch to ${dark ? "light" : "dark"} theme`}
-      className="grid size-9 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg"
+      className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg"
     >
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
@@ -87,7 +87,7 @@ export function CopyButton({ value, label, className = "" }: { value: string; la
       aria-label={`Copy ${label ?? value}`}
     >
       {done ? <Check className="size-4 text-ok" /> : <Copy className="size-4" />}
-      <span>{done ? "Copied" : (label ?? value)}</span>
+      <span aria-live="polite">{done ? "Copied" : (label ?? value)}</span>
     </button>
   );
 }

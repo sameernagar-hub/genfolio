@@ -4,7 +4,7 @@
 // Every one of them degrades to plain, static text under prefers-reduced-motion.
 
 import {
-  animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
+  animate, AnimatePresence, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -34,6 +34,11 @@ export function useEntrance<T extends Element>(ref: React.RefObject<T | null>, m
     return () => io.disconnect();
   }, [reduce, ref, margin]);
   return state;
+}
+
+/** Makes every motion component below it follow the visitor's reduced-motion setting. */
+export function MotionRoot({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
 /** Thin bar across the top showing read progress. */
