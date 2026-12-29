@@ -11,7 +11,7 @@ import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, us
 import { JD, questions } from "@/content/interview";
 import { person } from "@/content/person";
 import { evidenceFor, type Card } from "@/lib/evidence";
-import { emptySession, HOME, JOB, restore, STORAGE, type Answer, type Session } from "@/lib/interview-session";
+import { emptySession, HOME, JOB, restore, STORAGE, titleOf, type Answer, type Session } from "@/lib/interview-session";
 import { matchJobDescription, missingFrom } from "@/lib/match";
 import { site } from "@/lib/site";
 
@@ -125,6 +125,7 @@ function Evidence({ card }: { card: Card }) {
 
 /** Says plainly where an answer came from. */
 function Origin({ mode }: { mode: string }) {
+  if (/^guard/.test(mode)) return null;
   const live = /^(live|cache)/.test(mode);
   return <p className="mb-4 text-sm text-faint">{live ? "Live AI, reading only my portfolio" : mode === "stopped" ? "" : "Straight from my portfolio"}</p>;
 }
@@ -248,7 +249,7 @@ export function Interview() {
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "I couldn't reach the AI.");
+        throw new Error(err.error || "I'm sorry, I couldn't reach the AI just now.");
       }
       write({ mode: res.headers.get("X-Assistant-Mode") ?? "" });
       const reader = res.body.getReader();
@@ -279,7 +280,7 @@ export function Interview() {
       if (same) return patch({ view: same.id, draft: s.draft.trim() === q ? "" : s.draft }); // already answered: show it, don't spend another request
       const key = id ?? `q${Date.now().toString(36)}`;
       const before = id ? s.log.slice(0, s.log.findIndex((e) => e.id === id)) : s.log;
-      const history = before.filter((e) => e.status === "done").slice(-4).flatMap((e) => [{ role: "user", content: e.q }, { role: "assistant", content: e.a }]);
+      const history = before.filter((e) => e.status === "done" && !/^guard/.test(e.mode)).slice(-4).flatMap((e) => [{ role: "user", content: e.q }, { role: "assistant", content: e.a }]);
       setSession((p) => ({
         ...p,
         view: key,
@@ -330,7 +331,8 @@ export function Interview() {
     setSession(emptySession);
   };
 
-  const done = log.filter((e) => e.status === "done");
+  /** Declined questions stay out of what gets copied or sent on. */
+  const done = log.filter((e) => e.status === "done" && !/^guard/.test(e.mode));
   const copy = async () => {
     const parts = done.map((e) => {
       const cards = evidenceFor(e.q, e.a).flatMap((c) => c.links.slice(0, 1).map((l) => `- ${c.title}: ${l.href}`));
@@ -349,7 +351,7 @@ export function Interview() {
   };
 
   const closed = from && !reduce ? `inset(${from.top}px ${from.right}px ${from.bottom}px ${from.left}px round 12px)` : null;
-  const cards = current ? evidenceFor(current.q, current.a) : [];
+  const cards = current && !/^guard/.test(current.mode) ? evidenceFor(current.q, current.a) : [];
   const asked = new Set(log.map((e) => e.q));
   const next = questions.filter((q) => !asked.has(q)).slice(0, 3);
   const others = questions.filter((q) => q !== lead);
@@ -395,9 +397,9 @@ export function Interview() {
             <header className="shrink-0 border-b border-line px-3 pt-2 sm:px-8">
               <div className="flex items-center gap-1">
                 <p className="mr-auto pl-2 font-display text-base font-bold sm:pl-0">Interview my AI</p>
-                {(done.length > 0 || jd.trim()) && !busy && (
+                {(log.length > 0 || jd.trim()) && !busy && (
                   <>
-                    <button onClick={copy} className={icon}>
+                    <button onClick={copy} hidden={done.length === 0 && !jd.trim()} className={icon}>
                       {copied ? <Check className="size-4 text-ok" /> : <Copy className="size-4" />}
                       <span aria-live="polite" className="max-sm:sr-only">{copied ? "Copied" : "Copy for your team"}</span>
                     </button>
@@ -413,7 +415,7 @@ export function Interview() {
               <nav ref={tabs} aria-label="Interview tabs" className="relative -mb-px flex overflow-x-auto [scrollbar-width:none]">
                 {tab(HOME, "Questions")}
                 {tab(JOB, "Match a job")}
-                {log.map((e, i) => tab(e.id, `${i + 1}. ${e.q}`, e.q))}
+                {log.map((e, i) => tab(e.id, `${i + 1}. ${titleOf(e)}`, titleOf(e)))}
               </nav>
             </header>
 
@@ -485,7 +487,7 @@ export function Interview() {
                 {current && (
                   <div className="grid gap-10 lg:grid-cols-[1fr_minmax(20rem,26rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
                     <div className="min-w-0">
-                      <h2 className={`font-display leading-[1.08] font-extrabold tracking-tight text-balance break-words ${current.q.length > 110 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-5xl"}`}>{current.q}</h2>
+                      <h2 className={`font-display leading-[1.08] font-extrabold tracking-tight text-balance break-words ${current.q.length > 110 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-5xl"}`}>{titleOf(current)}</h2>
                       <div aria-live="polite" aria-busy={writing === current.id} className="mt-7 max-w-[62ch] text-base leading-relaxed text-muted">
                         {current.a && <Origin mode={current.mode} />}
                         {current.a ? <Markdown text={current.a} /> : current.status === "writing" && <p className="animate-pulse text-faint">Checking my work…</p>}

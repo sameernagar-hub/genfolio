@@ -10,6 +10,9 @@ export type Answer = { a: string; mode: string; status: Status; error?: string }
 export type Exchange = Answer & { id: string; q: string };
 export type Session = { view: string; draft: string; jd: string; note: (Answer & { forJd: string }) | null; log: Exchange[] };
 
+/** What a question is called on screen. A rude one is never repeated in large type. */
+export const titleOf = (e: Pick<Exchange, "q" | "mode">) => (e.mode === "guard:quiet" ? "Let's keep it kind" : e.mode === "guard:care" ? "Please take care" : e.q);
+
 export const emptySession: Session = { view: HOME, draft: "", jd: "", note: null, log: [] };
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;

@@ -146,3 +146,15 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (scripting: none) {
   [data-scrub] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
+
+/* Skills strip: pauses under the pointer or keyboard focus, and wraps into a plain list without motion. */
+@keyframes strip { to { transform: translateX(-50%); } }
+.animate-marquee { animation: strip 48s linear infinite; }
+.strip { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.strip:hover .animate-marquee, .strip:focus-visible .animate-marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .strip { mask-image: none; padding-inline: 1rem; }
+  .animate-marquee { animation: none; width: auto; }
+  .strip .animate-marquee > span { flex-wrap: wrap; flex-shrink: 1; row-gap: 0.25rem; }
+  .strip .strip-copy { display: none; }
+}

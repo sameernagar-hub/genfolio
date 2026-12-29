@@ -68,7 +68,7 @@ export default function Home() {
     };
   });
 
-  const skillViews: SkillView[] = rankedSkills
+  const skillViews: SkillView[] = [...rankedSkills]
     .sort((a, b) => Object.keys(groupLabels).indexOf(a.group) - Object.keys(groupLabels).indexOf(b.group) || b.weight - a.weight)
     .map((s) => ({ id: s.id, label: s.label, group: s.groupLabel, weight: s.weight, evidence: evidenceBySkill.get(s.id)! }));
 
@@ -89,21 +89,16 @@ export default function Home() {
               <p className="text-sm font-medium text-accent">About</p>
               <ScrollWords text={person.about} className="mt-5 font-display text-[1.7rem] leading-[1.25] font-semibold tracking-tight sm:text-4xl sm:leading-[1.2]" />
             </Reveal>
-            <Proof />
+            <Proof skills={rankedSkills.slice(0, 20).map((s) => s.label)} />
           </section>
 
           <section id="impact" aria-label="Leadership at Saayam For All" className="mt-36 scroll-mt-16">
             <SectionHeader
               eyebrow="Leadership"
-              title="The app told India to call *911.* I fixed that."
-              intro="It was one of my first pull requests at Saayam For All, a volunteer nonprofit. Today I lead its GenAI team. Every number below opens the GitHub record it came from."
+              title="The app told India to call *911.* I fixed that. Now I lead the team."
+              intro="It was one of my first pull requests at Saayam For All, a volunteer nonprofit. Every number below opens the GitHub record it came from."
             />
             <Leadership />
-          </section>
-
-          <section id="approach" aria-label="How I build" className="mt-36 scroll-mt-16">
-            <SectionHeader eyebrow="Approach" title="I don't take an AI's *word* for it." />
-            <Principles items={principleViews} />
           </section>
 
           <section id="work" aria-label="Selected work" className="mt-36 scroll-mt-16">
@@ -113,6 +108,11 @@ export default function Home() {
               intro="Each card says what I built myself and who I built it with. Some run on free hosting and take a moment to wake up."
             />
             <Projects items={projectViews} />
+          </section>
+
+          <section id="approach" aria-label="How I build" className="mt-36 scroll-mt-16">
+            <SectionHeader eyebrow="Approach" title="I don't take an AI's *word* for it." />
+            <Principles items={principleViews} />
           </section>
 
           <section id="experience" aria-label="Experience" className="mt-36 scroll-mt-16">

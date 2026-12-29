@@ -120,14 +120,14 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
               </span>
             ))}
           </div>
-          <div className="mt-4 flex items-center gap-4 text-sm">
+          <div className="mt-4 flex items-center gap-4 text-sm whitespace-nowrap">
             <button onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex min-h-10 items-center gap-1 text-muted transition hover:text-fg">
               <Plus className={`size-3.5 transition-transform ${open ? "rotate-45" : ""}`} />
               {open ? "Less" : "How it's built"}
             </button>
             {!p.live && p.repo && (
               <a href={`${p.repo}#readme`} target="_blank" rel="noreferrer" className="group inline-flex min-h-10 items-center gap-1 font-medium">
-                Read the README
+                README
                 <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             )}
@@ -143,9 +143,15 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
   );
 }
 
+/** The work to see first. The rest is one click away. */
+const FIRST = 5;
+
 export function Projects({ items }: { items: ProjectView[] }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const shown = items.filter((p) => filter === "All" || (filter === "Live" ? !!p.live : filter === "Co-built" ? !!p.team : p.category === filter));
+  const [all, setAll] = useState(false);
+  const matching = items.filter((p) => filter === "All" || (filter === "Live" ? !!p.live : filter === "Co-built" ? !!p.team : p.category === filter));
+
+  const shown = filter === "All" && !all ? matching.slice(0, FIRST) : matching;
 
   // The "Live now" link in the sidebar lands here with the Live filter on.
   useEffect(() => {
@@ -192,6 +198,13 @@ export function Projects({ items }: { items: ProjectView[] }) {
           })}
         </AnimatePresence>
       </motion.div>
+
+      {filter === "All" && items.length > FIRST && (
+        <button onClick={() => setAll(!all)} aria-expanded={all} className="group mt-4 flex min-h-14 w-full items-center justify-between rounded-xl border border-line px-6 font-display text-lg font-bold tracking-tight transition hover:border-accent hover:text-accent">
+          {all ? "Show fewer" : `Show the other ${items.length - FIRST}`}
+          <Plus className={`size-5 transition-transform duration-300 ${all ? "rotate-45" : "group-hover:rotate-90"}`} />
+        </button>
+      )}
     </div>
   );
 }

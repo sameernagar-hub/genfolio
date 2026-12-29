@@ -6,8 +6,8 @@ export const site = {
 export const sections = [
   { id: "about", label: "About" },
   { id: "impact", label: "Leadership" },
-  { id: "approach", label: "Approach" },
   { id: "work", label: "Work" },
+  { id: "approach", label: "Approach" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "research", label: "Research" },

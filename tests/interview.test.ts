@@ -5,7 +5,7 @@ import { graphAsContext } from "../src/content/graph.ts";
 import { isPrepared, JD, openings, questions } from "../src/content/interview.ts";
 import { saayam } from "../src/content/saayam.ts";
 import { localAnswer, refusal } from "../src/lib/assistant.ts";
-import { emptySession, restore } from "../src/lib/interview-session.ts";
+import { emptySession, restore, titleOf } from "../src/lib/interview-session.ts";
 import { coolDown, isCooling, ProviderError } from "../src/lib/llm.ts";
 import { evidenceFor } from "../src/lib/evidence.ts";
 import { matchJobDescription, missingFrom } from "../src/lib/match.ts";
@@ -127,4 +127,9 @@ test("saved interviews survive a reload and shrug off damage", () => {
   assert.equal(restore(JSON.stringify({ ...s, view: "gone" }), now).view, "home");
   assert.equal(restore(JSON.stringify({ ...s, log: [null, { id: "q1" }, 5, s.log[0], s.log[0]] }), now).log.length, 1);
   for (const bad of [null, "", "{", "[]", "7", JSON.stringify({ ...s, at: now - 8 * 86_400_000 })]) assert.deepEqual(restore(bad, now), emptySession);
+});
+
+test("a rude message is never shown back in large type", () => {
+  assert.equal(titleOf({ q: "you are garbage", mode: "guard:quiet" }), "Let's keep it kind");
+  assert.equal(titleOf({ q: "What are his skills?", mode: "direct" }), "What are his skills?");
 });

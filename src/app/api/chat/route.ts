@@ -1,4 +1,4 @@
-import { BUSY_NOTE, isInjection, leaks, localAnswer, REFUSE_INSTRUCTIONS, refusal, SYSTEM_INSTRUCTION, type ChatTurn } from "@/lib/assistant";
+import { BUSY_NOTE, CARE, directAnswer, emptyJob, FOUL, INSULT, isInjection, leaks, localAnswer, LOST_THREAD, REFUSE_INSTRUCTIONS, refusal, SYSTEM_INSTRUCTION, type ChatTurn } from "@/lib/assistant";
 import { isPrepared } from "@/content/interview";
 import { answerCache } from "@/lib/cache";
 import { coolDown, isCooling, providers } from "@/lib/llm";
@@ -21,30 +21,38 @@ export async function POST(req: Request) {
   const message = typeof body?.message === "string" ? body.message.trim().slice(0, MAX_MESSAGE) : "";
   if (!message) return Response.json({ error: "Message is required." }, { status: 400 });
 
+  const job = body.kind === "job";
+  const followUp = Array.isArray(body.history) && body.history.length > 0;
+
   // The page's own suggested questions are answered from the portfolio: no model call, no quota.
   if (isPrepared(message)) return plain(localAnswer(message), "prepared");
+
+  // Declined before anything else: injection, other people, fault-finding, foul language, off-topic, salary, personal.
+  const blocked = refusal(message, job, followUp);
+  if (blocked) return plain(blocked, blocked === CARE ? "guard:care" : blocked === FOUL || blocked === INSULT ? "guard:quiet" : "guard");
+
+  // Simple questions the portfolio already answers. Only what's left needs a model.
+  if (job ? emptyJob(message) : message.length <= 140) {
+    const direct = job ? localAnswer(message, true) : directAnswer(message, followUp);
+    if (direct) return plain(direct, "direct");
+  }
 
   const rate = checkRate(clientKey(req.headers));
   if (!rate.ok) {
     return Response.json(
-      { error: "Too many questions in a short time. Try again shortly, or email Sameer directly." },
+      { error: "You've asked some great questions, and I need a short pause to catch up. Please try again in a minute, or write to Sameer directly." },
       { status: 429, headers: { "Retry-After": String(rate.retryAfter) } },
     );
   }
 
-  const job = body.kind === "job";
   const history: ChatTurn[] = Array.isArray(body.history)
     ? body.history
         .filter((t): t is ChatTurn => !!t && typeof t === "object" && typeof (t as ChatTurn).content === "string")
         // The browser sends the history, so a planted turn gets the same check as a new message.
-        .filter((t) => !isInjection(t.content))
+        .filter((t) => !isInjection(t.content) && (t.role !== "user" || !refusal(t.content, false, true)))
         .slice(-MAX_HISTORY)
         .map((t) => ({ role: t.role === "assistant" ? "assistant" : "user", content: t.content.slice(0, 1500) }))
     : [];
-
-  // Injection, off-topic, salary, comparison, and personal asks are refused before any model call.
-  const blocked = refusal(message, job);
-  if (blocked) return plain(blocked, "guard");
 
   // Fresh questions (no history) are cached: the starter prompts repeat a lot and model quota is small.
   const cacheable = history.length === 0;
@@ -121,7 +129,7 @@ export async function POST(req: Request) {
         } catch (err) {
           clearTimeout(timeout);
           console.error(`chat: ${provider.name} stream interrupted`, err);
-          ctrl.enqueue(encoder.encode("\n\n_The answer was cut short. Ask again to get the rest._"));
+          ctrl.enqueue(encoder.encode("\n\n_I'm sorry, this answer was cut short. Please ask again and I'll finish it._"));
           ctrl.close();
         }
       },
@@ -134,5 +142,7 @@ export async function POST(req: Request) {
   }
 
   // No provider configured, or all of them failed (rate limit, outage): answer from the graph.
-  return plain((live.length ? BUSY_NOTE : "") + localAnswer(message, job), live.length ? "local:busy" : "local");
+  const fallback = localAnswer(message, job, followUp);
+  const lost = fallback === LOST_THREAD;
+  return plain((live.length && !lost ? BUSY_NOTE : "") + fallback, live.length ? "local:busy" : "local");
 }
