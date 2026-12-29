@@ -72,6 +72,10 @@ export default function Home() {
     .sort((a, b) => Object.keys(groupLabels).indexOf(a.group) - Object.keys(groupLabels).indexOf(b.group) || b.weight - a.weight)
     .map((s) => ({ id: s.id, label: s.label, group: s.groupLabel, weight: s.weight, evidence: evidenceBySkill.get(s.id)! }));
 
+  // What recruiters scan for first, then the rest by how much work backs each one.
+  const lead = ["java", "python", "spring", "aws", "kafka", "react", "typescript", "postgres"].map((id) => skillOf(id)!.label);
+  const stripSkills = [...new Set([...lead, ...rankedSkills.map((s) => s.label)])].slice(0, 22);
+
   return (
     <MotionRoot>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-fg focus:px-3 focus:py-2 focus:text-bg">
@@ -89,7 +93,7 @@ export default function Home() {
               <p className="text-sm font-medium text-accent">About</p>
               <ScrollWords text={person.about} className="mt-5 font-display text-[1.7rem] leading-[1.25] font-semibold tracking-tight sm:text-4xl sm:leading-[1.2]" />
             </Reveal>
-            <Proof skills={rankedSkills.slice(0, 20).map((s) => s.label)} />
+            <Proof skills={stripSkills} />
           </section>
 
           <section id="impact" aria-label="Leadership at Saayam For All" className="mt-36 scroll-mt-16">
