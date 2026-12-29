@@ -147,9 +147,10 @@ export function graphAsContext(): string {
   saayam.stats.forEach((s) => lines.push(`- ${s.value} ${third(s.label)} (${s.href})`));
   lines.push("Radius of impact, innermost first:");
   saayam.rings.forEach((r) => lines.push(`- ${r.label}${r.size ? ` (${r.size})` : ""}: ${third(r.detail)}`));
+  lines.push(`Activity by month (${saayam.activity.months.join(", ")} 2026): ${saayam.activity.series.map((x) => `${third(x.label)} ${x.values.join(", ")}`).join("; ")}`);
   lines.push("Case studies:");
   saayam.cases.forEach((c) => lines.push(`- ${c.title}. Problem: ${c.problem} What he did: ${c.did} Outcome: ${third(c.outcome)} Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}`));
-  lines.push("Programs he scoped (volunteers shipped them, he reviewed):");
+  lines.push("Programs he scoped (volunteers did most of the building):");
   saayam.programs.forEach((p) => lines.push(`- ${p.name} (${p.issue.href}): ${p.status}. ${p.shipped.map((s) => `${s.label} ${s.href}`).join("; ")}`));
   lines.push("Verifiable claims, with confidence and receipts:");
   saayam.claims.forEach((c) => lines.push(`- [${confidenceLabel[c.confidence]}] ${c.text}${c.receipts.length ? ` Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}` : " (no public link; from his resume)"}`));

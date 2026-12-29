@@ -2,7 +2,7 @@
 
 # Genfolio
 
-**A portfolio that answers questions and proves every claim.**
+**My portfolio, with an AI you can interview and evidence you can open.**
 
 [**Live**](https://genfolio-i7bx.onrender.com) · [**Wiki**](https://github.com/sameernagar-hub/genfolio/wiki) · [The problem](https://github.com/sameernagar-hub/genfolio/wiki/The-Problem) · [How it works](https://github.com/sameernagar-hub/genfolio/wiki/How-It-Works)
 
@@ -22,14 +22,17 @@ Some engineers' best work is real but invisible: reviews and merges in an organi
 
 | | |
 |---|---|
-| **Receipts** | Every claim links to its PR, repo, demo or paper. |
-| **Ask** | An AI answers questions and matches a job description. |
+| **Evidence** | Public work links to its PR, repo, demo or paper. Anything from the resume alone says so. |
+| **Interview** | Ask the AI a question. The matching pull requests and projects appear beside its answer. |
+| **Match** | Paste a job description and see each named skill beside the work behind it, gaps included. |
 | **Verify** | "Verify this" returns each claim's confidence and its proof. |
-| **One source** | Page and AI read the same files. They can't disagree. |
+| **One source** | The page and the AI read the same files, and tests check that the numbers agree. |
 
 ## Try it
 
-Open the [live site](https://genfolio-i7bx.onrender.com) → **Interview my AI** → *"Verify his Saayam For All leadership claims."*
+Open the [live site](https://genfolio-i7bx.onrender.com) → **Ask my AI** → *"Verify his Saayam For All leadership claims."*
+
+The Saayam totals are listed pull request by pull request in [docs/SAAYAM_RECORD.md](docs/SAAYAM_RECORD.md).
 
 ## Run it
 

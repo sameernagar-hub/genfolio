@@ -126,7 +126,7 @@ test("Saayam leadership: every verified claim carries a public receipt", () => {
 
 test("AI context carries the Saayam record and the confidence key", () => {
   const ctx = graphAsContext();
-  for (const fact of ["GenAI Lead, Saayam For All", "28 engineers", "Verified · public GitHub record", "Confidence key", "github.com/saayam-for-all/ai/pull/175"]) {
+  for (const fact of ["GenAI Lead, Saayam For All", "54 teammate PRs", "Verified · public GitHub record", "Confidence key", "github.com/saayam-for-all/ai/pull/175"]) {
     assert.ok(ctx.includes(fact), fact);
   }
 });
@@ -140,7 +140,7 @@ test("verification answers claim by claim with confidence and receipts", () => {
 });
 
 test("leadership questions get the Saayam story", () => {
-  assert.match(localAnswer("What has he led at Saayam For All?"), /28\*\* engineers/);
+  assert.match(localAnswer("What has he led at Saayam For All?"), /54\*\* teammate PRs reviewed/);
   assert.match(localAnswer("Tell me about his leadership"), /GenAI Lead/);
   assert.match(localAnswer("What is his strongest backend evidence?"), /Backend evidence/);
 });

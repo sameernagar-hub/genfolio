@@ -3,33 +3,16 @@
 // Sticky identity column (desktop) / stacked intro (mobile). Layout pattern
 // inspired by brittanychiang.com: who, what, where, then a live section index.
 
-import { ArrowDownToLine, ArrowRight, Command, FileSearch, Mail, Sparkles } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, Command, FileSearch, Mail } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
 import { person, recruiter } from "@/content/person";
 import { sections } from "@/lib/site";
+import { useActiveSection } from "@/lib/use-active-section";
+import { AskLine } from "./AskLine";
 import { ContactButton } from "./ContactDialog";
 import { GitHubIcon, LinkedInIcon, ScholarIcon } from "./icons";
-import { Rotator } from "./motion";
 import { askAssistant, CopyButton, ThemeToggle } from "./ui";
 
-
-function useActiveSection() {
-  const [active, setActive] = useState<string>(sections[0].id);
-  useEffect(() => {
-    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return active;
-}
 
 export function Sidebar({ nowLabel, liveCount }: { nowLabel: string; liveCount: number }) {
   const active = useActiveSection();
@@ -63,24 +46,20 @@ export function Sidebar({ nowLabel, liveCount }: { nowLabel: string; liveCount: 
           <ArrowRight className="size-3" />
         </motion.a>
 
-        <motion.h1 {...rise(0.05)} className="mt-5 text-5xl font-semibold tracking-[-0.04em] sm:text-6xl lg:text-[3.4rem]">
+        <motion.h1 {...rise(0.05)} className="mt-5 font-display text-[3.4rem] leading-none font-extrabold tracking-[-0.04em] sm:text-7xl lg:text-[4.2rem]">
           {person.name}
         </motion.h1>
         <motion.p {...rise(0.1)} className="mt-3 text-xl font-medium tracking-tight sm:text-2xl">
-          I build <Rotator words={person.rotating} />
-          <br />
-          that hold up in production.
+          Backend and AI engineer.
         </motion.p>
 
-        <motion.div {...rise(0.2)} className="mt-7 flex flex-wrap gap-2">
+        <motion.div {...rise(0.15)} className="mt-6">
+          <AskLine section={active} />
+        </motion.div>
+
+        <motion.div {...rise(0.2)} className="mt-5 flex flex-wrap gap-2">
           <button
-            onClick={() => askAssistant()}
-            className="flex min-h-10 items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg shadow-lg shadow-[color-mix(in_oklab,var(--accent)_25%,transparent)] transition hover:opacity-90"
-          >
-            <Sparkles className="size-4" /> Interview my AI
-          </button>
-          <button
-            onClick={() => askAssistant("__jd__")}
+            onClick={(e) => askAssistant("__jd__", e.currentTarget)}
             className="flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:bg-surface-2"
           >
             <FileSearch className="size-4" /> Match your JD

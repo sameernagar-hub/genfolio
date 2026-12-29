@@ -5,8 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Project } from "@/content/types";
 import { GitHubIcon } from "./icons";
-import { Tilt } from "./motion";
-import { Spotlight } from "./ui";
+import { Panel } from "./ui";
 
 export type ProjectView = Project & { stackLabels: string[]; awardLabel?: string; eventLabel?: string };
 
@@ -15,8 +14,7 @@ const filters = ["All", "Live", "AI systems", "Platforms", "Hackathon", "Co-buil
 function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <Tilt className="h-full">
-      <Spotlight className={`flex h-full flex-col p-6 ${wide ? "sm:p-7" : ""}`}>
+      <Panel className={`flex h-full flex-col p-6 ${wide ? "sm:p-7" : ""}`}>
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {p.live && (
@@ -62,17 +60,17 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
 
         {p.awardLabel && (
           <motion.p
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,#f59e0b_16%,transparent)] px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400"
+            transition={{ duration: 0.35, delay: 0.1 }}
+            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-accent px-2.5 py-1 text-xs font-medium text-accent"
           >
             <Trophy className="size-3.5" /> {p.awardLabel}
           </motion.p>
         )}
 
-        <p className="mt-5 font-mono text-sm text-accent-2">↳ {p.proof}</p>
+        <p className="mt-5 font-mono text-sm text-accent">↳ {p.proof}</p>
 
         {p.evidence && p.evidence.length > 0 && (
           <p className="mt-2 flex flex-wrap items-center gap-x-3 text-xs">
@@ -141,8 +139,7 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
             )}
           </div>
         </div>
-      </Spotlight>
-    </Tilt>
+      </Panel>
   );
 }
 

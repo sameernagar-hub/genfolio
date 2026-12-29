@@ -7,7 +7,7 @@ import { Reveal } from "./ui";
 function FprChart() {
   const rows = [
     { label: "Baseline sequence model", value: 0.886, tone: "bg-faint/50" },
-    { label: "Drift-robust, argument-aware", value: 0.023, tone: "bg-accent-2" },
+    { label: "Drift-robust, argument-aware", value: 0.023, tone: "bg-accent" },
   ];
   return (
     <figure className="mt-6" aria-label="False-positive rate, lower is better">
@@ -29,7 +29,7 @@ function FprChart() {
         ))}
       </div>
       <div className="mt-6 flex items-end gap-3">
-        <span className="font-mono text-5xl font-semibold tracking-tight text-accent-2">
+        <span className="font-mono text-5xl font-semibold tracking-tight text-accent">
           <CountUp value="38×" />
         </span>
         <span className="pb-1.5 text-sm text-muted">fewer false alarms on the shifted benchmark log, at 0.847 accuracy. The baseline scored 0.271.</span>
@@ -114,7 +114,7 @@ export function Research() {
         </Reveal>
         <Reveal delay={0.05}>
           <div className="h-full rounded-2xl border border-line bg-surface p-5">
-            <Trophy className="size-4 text-amber-500" />
+            <Trophy className="size-4 text-accent" />
             <ul className="mt-3 space-y-3">
               {awards.map((a) => (
                 <li key={a.id}>

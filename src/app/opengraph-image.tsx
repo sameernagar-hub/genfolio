@@ -12,11 +12,11 @@ export default function OpengraphImage() {
       <div
         style={{
           width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between",
-          padding: 72, background: "#07070a", color: "#f4f4f6", fontFamily: "sans-serif",
-          backgroundImage: "radial-gradient(circle at 85% 10%, rgba(139,139,255,0.35), transparent 45%), radial-gradient(circle at 10% 90%, rgba(45,212,191,0.22), transparent 45%)",
+          padding: 72, background: "#0d0c0a", color: "#f6f1e6", fontFamily: "sans-serif",
+          borderLeft: "20px solid #f2c14e",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#a1a1ad" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#b3ab9a" }}>
           <div style={{ width: 14, height: 14, borderRadius: 99, background: "#4ade80" }} />
           Open to full-time roles · San Jose, CA
         </div>

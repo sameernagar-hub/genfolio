@@ -24,13 +24,20 @@ export const straightAnswers: StraightAnswer[] = [
     topic: "Did AI write his code?",
     match: /\b(did|does|was|is|were|has|how much)\b.{0,50}\b(ai|chatgpt|claude|copilot|llm|cursor)\b.{0,30}\b(built?|builds?|wr[oi]te|written|wrote|made?|code[ds]?|generated?|do|did)\b|\b(built|written|made|generated|coded) (by|with|using) (an? )?(ai|chatgpt|claude|copilot|cursor)\b|vibe.?cod|ai[- ]generated/,
     answer:
-      "Yes, he builds with AI coding tools, and he doesn't hide it: many commits in [this site's public repo](https://github.com/sameernagar-hub/genfolio/commits) credit Claude as co-author. The portfolio doesn't list what share of any project was AI-assisted.\n\nWhat you can check is the engineering around it: tests, merged pull requests, and [32 reviews of teammates' work at Saayam](https://github.com/saayam-for-all/ai). The fairest test is to pick any file and ask him to explain it in an interview.",
+      "Yes, he builds with AI coding tools, and he doesn't hide it: many commits in [this site's public repo](https://github.com/sameernagar-hub/genfolio/commits) credit Claude as co-author. The portfolio doesn't list what share of any project was AI-assisted.\n\nWhat you can check is the engineering around it: tests, merged pull requests, and [54 reviewed pull requests at Saayam](https://github.com/saayam-for-all/ai). The fairest test is to pick any file and ask him to explain it in an interview.",
   },
   {
     id: "co-built",
     topic: "Solo or team work, and who gets credit",
     match: /\b(alone|solo|by himself|single.?handed\w*|co-?built|take credit|taking credit|his own work|(group|team) (project|effort)|with (a team|teammates|others))\b/,
     answer: `Some of each, and the projects say which. These are built with other people. Sameer's part in each:\n\n${coBuilt.map((p) => `- **${p.name}**: ${p.mine}`).join("\n")}\n\nEach one links to its repo, so you can read the commit history yourself.`,
+  },
+  {
+    id: "honest-ai",
+    topic: "How he keeps AI from making things up",
+    match: /\bmak(e|es|ing) (things|stuff|facts|it) up\b|\bhallucinat\w*|\b(keep|stop)s? (his |the )?(ai|agents?|models?|llms?) (honest|from)\b/,
+    answer:
+      "Three habits, each in a project you can open:\n\n- **Limit the sources.** [REGEN](https://github.com/sameernagar-hub/regen-engine) writes resumes only from a verified Fact Bank.\n- **Separate the steps.** [CLARITY](https://github.com/sameernagar-hub/clarity) runs retrieval, extraction and scoring as separate stages, and every score cites its evidence.\n- **Check the claim, not the confidence.** [Pinocchio](https://github.com/akhiping/yc-greptile) compares a coding agent's \"tests pass\" with the real diff.\n\nNone of this makes a language model perfect. It makes mistakes easier to catch.",
   },
   {
     id: "volunteer",

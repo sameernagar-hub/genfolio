@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { person } from "@/content/person";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const description =
-  "Sameer Nagar builds AI that shows its receipts. GenAI Lead at Saayam For All; backend and AI engineer (Spring Boot, Python, Kafka, AWS, LLM/RAG with evals). Ask his AI anything, and it shows the evidence.";
+  "Sameer Nagar, backend and AI engineer and GenAI Lead at Saayam For All. Java, Spring Boot, Python, Kafka, AWS, LLM and RAG systems. Interview his AI and check the evidence yourself.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07070a" },
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0c0a" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
   ],
 };
 
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <Script id="theme" strategy="beforeInteractive">
           {themeScript}

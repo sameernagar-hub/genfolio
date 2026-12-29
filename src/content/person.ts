@@ -17,11 +17,9 @@ export const person = {
     scholar: "https://scholar.google.com/citations?user=FfTfe3gAAAAJ&hl=en",
   },
   now: "saayam", // -> Role.id
-  /** Headline keywords the sidebar cycles through. */
-  rotating: ["backend systems", "AI products", "teams that ship AI", "event pipelines", "Salesforce automation"],
   /** One scroll-revealed line instead of an About essay. `*word*` = accent. */
   about:
-    "I build AI that shows its *receipts*. Agents that can't lie about their work, on backends that have to be *correct* in production. This page runs on the same rule: every claim *links* *to* *its* *evidence*.",
+    "I build backends and AI tools, then I *test* whether they tell the truth. Today I lead the GenAI team at *Saayam*. Before that I kept production APIs running for *50+* enterprise clients. Where the work is public, it's *linked*.",
 };
 
 export const recruiter = {
@@ -31,26 +29,14 @@ export const recruiter = {
   workAuth: "Authorized to work in the US on F-1 OPT (STEM extension eligible); will need sponsorship in the future.",
   location: "San Jose, CA · open to relocation and onsite work",
   pitch:
-    "Backend depth (Java/Spring Boot, Python, Kafka, AWS) plus shipped AI systems with tests and evals, and technical leadership: GenAI Lead at Saayam For All, where 28 volunteer engineers built on his work items and reviews. 5 Salesforce certifications, an M.S. in CS, and two first-place hackathon wins.",
+    "Backend depth (Java/Spring Boot, Python, Kafka, AWS) plus shipped AI systems with tests and evals, and technical leadership: GenAI Lead at Saayam For All, where he has reviewed 54 pull requests from 28 contributors. 5 Salesforce certifications, an M.S. in CS, and two first-place hackathon wins.",
 };
 
 export const stats = [
   { value: "3+", label: "years shipping production software", ref: "unthinkable" },
-  { value: "28", label: "engineers on my work items and reviews as GenAI Lead at Saayam", ref: "saayam" },
+  { value: "54", label: "teammate PRs reviewed as GenAI Lead at Saayam", ref: "saayam" },
   { value: "99.9%", label: "uptime under SLA for 50+ enterprise clients", ref: "unthinkable" },
   { value: "5×", label: "Salesforce certified, incl. Platform Dev II", ref: "certifications" },
   { value: "2×", label: "first-place hackathon wins", ref: "awards" },
   { value: "38×", label: "fewer false alarms on my M.S. thesis benchmark (FPR 0.886 → 0.023)", ref: "anomaly" },
-];
-
-export const prompts = [
-  "Why should we hire Sameer?",
-  "What has he led at Saayam For All?",
-  "Verify his Saayam contributions with evidence.",
-  "What is his strongest backend evidence?",
-  "Walk me through his AI projects.",
-  "Did he build these alone, or with a team?",
-  "Did AI write his code?",
-  "Is he a fit for a Salesforce developer role?",
-  "What is his work authorization?",
 ];

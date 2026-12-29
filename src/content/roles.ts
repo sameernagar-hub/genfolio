@@ -10,10 +10,10 @@ export const roles: Role[] = [
     current: true,
     summary:
       "Lead the GenAI team of a volunteer-run nonprofit that connects people who need help with volunteers: set its priorities, scope the work volunteers own, review and merge what ships, and fix the hardest production problems myself.",
-    impact: ["Leads GenAI · 28 engineers", "32 PRs reviewed · 14 merged", "P0 safety fix shipped"],
+    impact: ["54 PRs reviewed · 28 contributors", "36 PRs merged", "P0 safety fix shipped"],
     highlights: [
       {
-        text: "Lead the GenAI team: wrote 16 work items (8 at P0/P1 or MVP) that 22 volunteers opened 33 PRs against, and reviewed 32 teammate PRs from 22 contributors, merging 14 into dev after checking CI, the deploy, and the live app.",
+        text: "Lead the GenAI team: wrote 18 work items (10 at P1 or MVP), reviewed 54 teammate PRs from 28 contributors, and merged 36, including 17 into dev.",
         skills: ["llm", "cicd", "testing"],
       },
       {
@@ -21,7 +21,7 @@ export const roles: Role[] = [
         skills: ["python", "lambda", "reliability"],
       },
       {
-        text: "Made the GenAI test suite runnable for the first time, finding and fixing two router defects; it has since grown to 741 tests behind a 90% coverage gate.",
+        text: "Made the GenAI test suite runnable for the first time, finding and fixing two router defects; the team has since grown it to 1,593 tests with a 90% coverage gate.",
         skills: ["testing", "python", "cicd"],
       },
       {

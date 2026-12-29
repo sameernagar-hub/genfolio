@@ -6,8 +6,8 @@ export type Principle = { id: string; title: string; line: string; proof: { proj
 export const principles: Principle[] = [
   {
     id: "receipts",
-    title: "Receipts over vibes.",
-    line: "If a system makes a claim, it should be able to point at the evidence. I design for that from the first schema.",
+    title: "Show where it came from.",
+    line: "If a system makes a claim, it should point to the evidence. I plan for that when I design the data.",
     proof: [
       { project: "clarity", note: "every score cites its evidence" },
       { project: "regen", note: "resumes only claim what the Fact Bank proves" },
@@ -15,8 +15,8 @@ export const principles: Principle[] = [
   },
   {
     id: "evals",
-    title: "Evals before demos.",
-    line: "A demo shows it can work. An eval shows how often it doesn't. I ship the second one with the first.",
+    title: "Measure how often it fails.",
+    line: "A demo shows one good run. I also want the number of bad ones, so I build the evaluation with the feature.",
     proof: [
       { project: "anomaly", note: "false positives 0.886 → 0.023" },
       { role: "saayam", note: "eval frameworks + guardrails on GenAI services" },
@@ -24,26 +24,26 @@ export const principles: Principle[] = [
   },
   {
     id: "loud",
-    title: "Fail loud, never silent.",
-    line: "Silent failures cost the most. Contracts, named errors, and tests turn them into one-line fixes.",
+    title: "Make failures easy to see.",
+    line: "One Saayam failure stayed silent across three teams' repos. I added tests that pin the response shape and errors that name the cause.",
     proof: [{ role: "saayam", note: "contract tests after a silent cross-team outage" }],
   },
   {
     id: "unlearn",
-    title: "Memory needs an undo button.",
-    line: "Agents will ingest bad facts. The fix is provenance: know what each decision came from, and revoke it cleanly.",
+    title: "Let agents forget.",
+    line: "An agent will eventually store something false. Keep track of what each decision used, so you can pull the bad fact and everything built on it.",
     proof: [{ project: "immune", note: "revocation cascade over agent memory" }],
   },
   {
     id: "leverage",
-    title: "Lead by multiplying.",
-    line: "A lead's output is the team's output. I write work items a volunteer can finish, review fast, and merge only what I've seen run.",
-    proof: [{ role: "saayam", note: "28 engineers on my work items and reviews" }],
+    title: "Write work others can finish.",
+    line: "Volunteers have limited hours. I write work items with a clear finish line, then review with specific notes on what to change and why.",
+    proof: [{ role: "saayam", note: "54 PRs reviewed, 28 contributors" }],
   },
   {
     id: "speed",
-    title: "Ship under pressure.",
-    line: "Constraints make the product sharper. Some of my best work started on a hackathon clock.",
+    title: "Finish something small.",
+    line: "Several of these projects started at hackathons, two of them first-place wins. The rule there is one path working end to end.",
     proof: [
       { project: "skill-builder", note: "1st place, Agentic Dev Tools" },
       { project: "immune", note: "built in one day at MongoDB Build Fest" },

@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: "regen",
     name: "REGEN",
-    tagline: "Open-source job engine that applies with receipts",
+    tagline: "Open-source job engine that saves proof of every application",
     year: "2026",
     category: "Platforms",
     mine: "Designed and built the whole engine: discovery, tailoring, apply workers, supervisor and web app.",

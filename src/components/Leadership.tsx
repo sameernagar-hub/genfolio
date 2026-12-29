@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowUpRight, BadgeCheck, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ShieldCheck } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { confidenceLabel, saayam } from "@/content/saayam";
+import { confidenceLabel, saayam, SEARCH } from "@/content/saayam";
+import { Activity } from "./Activity";
 import { CountUp } from "./motion";
-import { askAssistant, Reveal, Spotlight } from "./ui";
+import { askAssistant, Panel, Reveal } from "./ui";
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
 
@@ -20,28 +21,27 @@ export function Leadership() {
     <div className="space-y-6">
       {/* Role card */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-8">
-          <div className="pointer-events-none absolute -top-32 -right-28 size-80 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_22%,transparent),transparent)]" />
+        <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--ok)_40%,var(--line))] bg-[color-mix(in_oklab,var(--ok)_12%,transparent)] px-2.5 py-1 font-mono text-[11px] text-fg">
               <ShieldCheck className="size-3.5 text-ok" /> Counted from GitHub · {saayam.asOf}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">Jul 2026 – Present</span>
           </div>
-          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-            {saayam.title}, <span className="text-gradient">{saayam.org}</span>
+          <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+            {saayam.title}, {saayam.org}
           </h3>
           <p className="mt-3 max-w-2xl text-pretty text-fg/90">{saayam.intro}</p>
           <p className="mt-3 max-w-2xl text-sm text-pretty text-muted">{saayam.mission}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <button
-              onClick={() => askAssistant("Verify Sameer's Saayam For All leadership claims with evidence.")}
+              onClick={(e) => askAssistant("Verify Sameer's Saayam For All leadership claims with evidence.", e.currentTarget)}
               className="flex min-h-10 items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:opacity-90"
             >
-              <Sparkles className="size-4" /> Ask my AI to verify this
+              Have my AI verify this
             </button>
-            <a href={saayam.repo} {...ext} className="flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:bg-surface-2">
-              The GitHub record <ArrowUpRight className="size-3.5" />
+            <a href={SEARCH.record} {...ext} className="flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:bg-surface-2">
+              Every PR, listed <ArrowUpRight className="size-3.5" />
             </a>
           </div>
         </div>
@@ -66,10 +66,12 @@ export function Leadership() {
         </ul>
       </div>
 
+      <Activity />
+
       {/* Radius of impact */}
       <Reveal>
-        <div className="@container rounded-3xl border border-line bg-surface p-5 sm:p-7">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Radius of impact</p>
+        <div className="@container rounded-xl border border-line bg-surface p-5 sm:p-7">
+          <p className="text-sm font-medium text-accent">Radius of impact</p>
           <p className="mt-2 text-sm text-muted">From me to the people the platform serves. Hover or tap a ring.</p>
           <div className="mt-5 grid items-center gap-6 @xl:grid-cols-[minmax(0,220px)_1fr]">
             <svg viewBox="0 0 240 240" className="mx-auto w-full max-w-[220px]" role="img" aria-label="Concentric rings from Sameer out to the people the platform serves">
@@ -100,7 +102,7 @@ export function Leadership() {
                   />
                 );
               })}
-              <text x="120" y="124" textAnchor="middle" className="fill-white font-mono text-[10px] font-semibold" style={{ pointerEvents: "none" }}>
+              <text x="120" y="124" textAnchor="middle" className="fill-on-accent font-mono text-[10px] font-semibold" style={{ pointerEvents: "none" }}>
                 SN
               </text>
             </svg>
@@ -142,7 +144,7 @@ export function Leadership() {
       <div className="grid gap-3 sm:grid-cols-2">
         {saayam.cases.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.05}>
-            <Spotlight className="flex h-full flex-col p-5">
+            <Panel className="flex h-full flex-col p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] px-2.5 py-0.5 font-mono text-[11px] text-accent">{c.tag}</span>
                 <span title={confidenceLabel[c.confidence]} className="flex items-center gap-1 font-mono text-[11px] text-faint">
@@ -171,7 +173,7 @@ export function Leadership() {
                   </a>
                 ))}
               </div>
-            </Spotlight>
+            </Panel>
           </Reveal>
         ))}
       </div>
@@ -180,8 +182,8 @@ export function Leadership() {
       <Reveal>
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="border-b border-line px-5 py-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Programs I scoped</p>
-            <p className="mt-1 text-sm text-muted">Each one started as a work item I wrote. Volunteers built it; I reviewed it.</p>
+            <p className="text-sm font-medium text-accent">Programs I scoped</p>
+            <p className="mt-1 text-sm text-muted">Each one started as a work item I wrote. Volunteers did most of the building.</p>
           </div>
           <ul className="divide-y divide-line">
             {saayam.programs.map((p) => (

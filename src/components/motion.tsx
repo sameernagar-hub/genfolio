@@ -4,7 +4,7 @@
 // Every one of them degrades to plain, static text under prefers-reduced-motion.
 
 import {
-  animate, AnimatePresence, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
+  animate, motion, MotionConfig, useInView, useReducedMotion, useScroll, useSpring, useTransform,
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -49,7 +49,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX: x }}
-      className="fixed inset-x-0 top-0 z-[55] h-0.5 origin-left bg-[linear-gradient(90deg,var(--accent),var(--accent-2))]"
+      className="fixed inset-x-0 top-0 z-[55] h-0.5 origin-left bg-accent"
     />
   );
 }
@@ -79,7 +79,7 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
 function Word({ children, progress, range, accent, still }: { children: string; progress: MotionValue<number>; range: [number, number]; accent: boolean; still: boolean }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
-    <motion.span style={still ? undefined : { opacity }} className={accent ? "text-gradient" : undefined}>
+    <motion.span style={still ? undefined : { opacity }} className={accent ? "marker" : undefined}>
       {children}
     </motion.span>
   );
@@ -123,35 +123,6 @@ export function CountUp({ value, className = "" }: { value: string; className?: 
   );
 }
 
-/** Cycles through words in place with a vertical slide. */
-export function Rotator({ words, interval = 2400, className = "" }: { words: string[]; interval?: number; className?: string }) {
-  const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setI((n) => (n + 1) % words.length), interval);
-    return () => clearInterval(id);
-  }, [words.length, interval, reduce]);
-  return (
-    <span className={`relative inline-grid overflow-hidden align-bottom ${className}`}>
-      {/* invisible longest word reserves width so the line never jumps */}
-      <span className="invisible col-start-1 row-start-1">{words.reduce((a, b) => (b.length > a.length ? b : a))}</span>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={words[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-gradient col-start-1 row-start-1"
-        >
-          {words[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
 /** Heading whose words rise in, staggered, when scrolled into view. */
 export function SplitText({ text, as: Tag = "h2", className = "" }: { text: string; as?: "h1" | "h2" | "h3" | "p"; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -178,33 +149,6 @@ export function SplitText({ text, as: Tag = "h2", className = "" }: { text: stri
         </span>
       ))}
     </MotionTag>
-  );
-}
-
-/** 3D tilt that follows the pointer. */
-export function Tilt({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(py, [0, 1], [5, -5]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(px, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div
-      className={className}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        px.set((e.clientX - r.left) / r.width);
-        py.set((e.clientY - r.top) / r.height);
-      }}
-      onPointerLeave={() => {
-        px.set(0.5);
-        py.set(0.5);
-      }}
-    >
-      {children}
-    </motion.div>
   );
 }
 

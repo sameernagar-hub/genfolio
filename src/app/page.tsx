@@ -1,10 +1,11 @@
-import { ArrowDownToLine, ArrowUpRight, Mail, Sparkles } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
 import {
   awardOf, eventOf, evidenceBySkill, liveProjects, orgOf, person, principles, projectHref, projectOf, projects, projectsForRole, rankedSkills, roleOf, roles, skillOf,
 } from "@/content/graph";
 import { groupLabels } from "@/content/skills";
-import { Assistant } from "@/components/Assistant";
+import { Interview } from "@/components/Interview";
 import { AskButton } from "@/components/AskButton";
+import { AskBar } from "@/components/AskLine";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ContactButton, ContactDialog } from "@/components/ContactDialog";
 import { Experience, type RoleView } from "@/components/Experience";
@@ -77,8 +78,6 @@ export default function Home() {
       </a>
       <Hydrated />
       <ScrollProgress />
-      <div className="grid-bg pointer-events-none fixed inset-x-0 top-0 -z-10 h-[70vh]" />
-      <div className="pointer-events-none fixed -top-48 -left-40 -z-10 h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_18%,transparent),transparent)] blur-2xl" />
 
       <div className="mx-auto min-h-dvh max-w-6xl px-5 sm:px-8 lg:flex lg:justify-between lg:gap-12 lg:px-10">
         <Sidebar nowLabel={nowLabel} liveCount={liveProjects.length} />
@@ -86,37 +85,37 @@ export default function Home() {
         <main id="main" className="pb-28 lg:w-[54%] lg:py-20">
           <section id="about" aria-label="About" className="scroll-mt-16">
             <Reveal>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">About</p>
-              <ScrollWords text={person.about} className="mt-5 text-2xl leading-snug font-medium tracking-tight sm:text-3xl" />
+              <p className="text-sm font-medium text-accent">About</p>
+              <ScrollWords text={person.about} className="mt-5 font-display text-[1.7rem] leading-[1.25] font-semibold tracking-tight sm:text-4xl sm:leading-[1.2]" />
             </Reveal>
             <Proof />
           </section>
 
           <section id="impact" aria-label="Leadership at Saayam For All" className="mt-28 scroll-mt-16">
             <SectionHeader
-              eyebrow="Leadership · Saayam For All"
-              title="I lead the team that ships the AI."
-              intro="Every number here is counted from the public GitHub record and links to the source. Don't take my word for it. Ask the AI to verify any of it."
+              eyebrow="Leadership"
+              title="Leading the GenAI team at Saayam"
+              intro="These numbers are counted from public GitHub, and each one links to its source."
             />
             <Leadership />
           </section>
 
           <section id="approach" aria-label="How I build" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="How I build" title="Six opinions, each with receipts." />
+            <SectionHeader eyebrow="Approach" title="How I work" />
             <Principles items={principleViews} />
           </section>
 
           <section id="work" aria-label="Selected work" className="mt-28 scroll-mt-16">
             <SectionHeader
               eyebrow="Selected work"
-              title="Things you can click."
+              title="Projects"
               intro={`${liveProjects.length} of these ${projects.length} are live, so open one. Some run on free hosting and need a moment to wake.`}
             />
             <Projects items={projectViews} />
           </section>
 
           <section id="experience" aria-label="Experience" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Experience" title="Where the numbers came from." intro="Every number on this page came from one of these." />
+            <SectionHeader eyebrow="Experience" title="Where I've worked" />
             <Experience roles={roleViews} />
             <Reveal className="mt-6">
               <a href={person.resume} download className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
@@ -127,9 +126,9 @@ export default function Home() {
 
           <section id="skills" aria-label="Skills" className="mt-28 scroll-mt-16">
             <SectionHeader
-              eyebrow="Skills, with receipts"
-              title="Anyone can list Kafka."
-              intro="Hover a skill. See the proof."
+              eyebrow="Skills"
+              title="What I've used, and where"
+              intro="Pick a skill to see the job or project behind it."
             />
             <Reveal>
               <SkillGraph skills={skillViews} />
@@ -137,22 +136,21 @@ export default function Home() {
           </section>
 
           <section id="research" aria-label="Research" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Research" title="The part where I had to prove it." intro="A thesis with its limits written down, and two published papers." />
+            <SectionHeader eyebrow="Research" title="Thesis and papers" intro="A thesis with its limits written down, and two published papers." />
             <Research />
           </section>
 
           <section id="shipping" aria-label="Recently shipped" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Shipping" title="Recently pushed." intro="Live from GitHub, refreshed hourly." />
+            <SectionHeader eyebrow="Shipping" title="Recent code" intro="Live from GitHub, refreshed hourly." />
             <GitHubFeed profile={person.links.github} />
           </section>
 
           <section id="contact" aria-label="Contact" className="mt-28 scroll-mt-16">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 sm:p-10">
-                <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent-2)_25%,transparent),transparent)]" />
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Contact</p>
-                <SplitText text="Hiring for backend, full-stack, or AI?" className="mt-3 max-w-md text-3xl font-semibold tracking-tight text-balance sm:text-4xl" />
-                <p className="mt-3 max-w-md text-pretty text-muted">Email me, or question my AI first. It answers with evidence, or not at all.</p>
+              <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-7 sm:p-10">
+                <p className="text-sm font-medium text-accent">Contact</p>
+                <SplitText text="Hiring for backend, full-stack, or AI?" className="mt-3 max-w-md font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl" />
+                <p className="mt-3 max-w-md text-pretty text-muted">Email me, or interview my AI first and bring me the hard questions.</p>
                 <div className="mt-7 flex flex-wrap gap-2">
                   <a
                     href={`mailto:${person.email}?subject=${encodeURIComponent("Opportunity for Sameer Nagar")}`}
@@ -161,7 +159,7 @@ export default function Home() {
                     <Mail className="size-4" /> {person.email}
                   </a>
                   <AskButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
-                    <Sparkles className="size-4" /> Interview my AI
+                    Interview my AI
                   </AskButton>
                   <ContactButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
                     More ways to reach me <ArrowUpRight className="size-3.5" />
@@ -174,7 +172,7 @@ export default function Home() {
 
           <footer className="mt-16 text-sm text-faint">
             <p>
-              Designed and built by {person.name} with Next.js, Tailwind, and Motion. Same rule as all my AI: show the receipts.{" "}
+              Designed and built by {person.name} with Next.js, Tailwind, and Motion.{" "}
               <a href="https://github.com/sameernagar-hub/genfolio" target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-fg hover:underline">
                 Genfolio source
               </a>
@@ -184,7 +182,8 @@ export default function Home() {
         </main>
       </div>
 
-      <Assistant />
+      <AskBar />
+      <Interview />
       <CommandPalette projects={projects.map(({ id, name, tagline, live, repo }) => ({ id, name, tagline, live, repo }))} />
       <ContactDialog />
     </MotionRoot>

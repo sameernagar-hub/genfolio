@@ -5,9 +5,11 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SplitText, useEntrance } from "./motion";
 
-/** Opens the assistant (and optionally asks a question) from anywhere on the page. */
-export function askAssistant(prompt?: string) {
-  window.dispatchEvent(new CustomEvent("assistant:ask", { detail: { prompt } }));
+/** Opens the Interview (and optionally asks a question). `from` is the element it grows out of. */
+export function askAssistant(prompt?: string, from?: Element | null) {
+  const r = from?.getBoundingClientRect();
+  const rect = r && { top: r.top, right: window.innerWidth - r.right, bottom: window.innerHeight - r.bottom, left: r.left };
+  window.dispatchEvent(new CustomEvent("assistant:ask", { detail: { prompt, rect } }));
 }
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
@@ -32,22 +34,9 @@ export function Hydrated() {
   return null;
 }
 
-/** Card with a cursor-following glow (see .spotlight in globals.css). */
-export function Spotlight({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div
-      ref={ref}
-      onPointerMove={(e) => {
-        const r = ref.current!.getBoundingClientRect();
-        ref.current!.style.setProperty("--x", `${e.clientX - r.left}px`);
-        ref.current!.style.setProperty("--y", `${e.clientY - r.top}px`);
-      }}
-      className={`spotlight rounded-2xl border border-line bg-surface transition-colors hover:border-[color-mix(in_oklab,var(--accent)_35%,var(--line))] ${className}`}
-    >
-      {children}
-    </div>
-  );
+/** Bordered card that lifts its border on hover. */
+export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`rounded-xl border border-line bg-surface transition-colors hover:border-faint ${className}`}>{children}</div>;
 }
 
 export function ThemeToggle() {
@@ -95,8 +84,8 @@ export function CopyButton({ value, label, className = "" }: { value: string; la
 export function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: ReactNode }) {
   return (
     <Reveal className="mb-8 max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-      <SplitText text={title} className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl" />
+      <p className="text-sm font-medium text-accent">{eyebrow}</p>
+      <SplitText text={title} className="mt-3 font-display text-3xl font-bold tracking-tight text-balance sm:text-[2.6rem] sm:leading-[1.08]" />
       {intro && <p className="mt-4 text-pretty text-muted">{intro}</p>}
     </Reveal>
   );

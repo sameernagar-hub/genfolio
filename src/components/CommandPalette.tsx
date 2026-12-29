@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
-import { ArrowDownToLine, AtSign, FileSearch, Hash, Mail, Moon, Sparkles } from "lucide-react";
+import { ArrowDownToLine, AtSign, FileSearch, Hash, Mail, MessageSquareText, Moon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { person } from "@/content/person";
 import type { Project } from "@/content/types";
@@ -17,6 +17,7 @@ export function CommandPalette({ projects }: { projects: Pick<Project, "id" | "n
     const onKey = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
+        if (document.querySelector("dialog[open]")) return; // a modal is already in front
         setOpen((o) => !o);
       }
     };
@@ -49,7 +50,7 @@ export function CommandPalette({ projects }: { projects: Pick<Project, "id" | "n
         <Command.Empty className="px-3 py-6 text-center text-sm text-faint">Nothing here. Try asking the AI.</Command.Empty>
         <Command.Group heading="Do" className="px-1 text-xs text-faint [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
           <Command.Item className={item} onSelect={() => run(() => askAssistant())}>
-            <Sparkles className="size-4" /> Interview the AI about Sameer
+            <MessageSquareText className="size-4" /> Interview my AI
           </Command.Item>
           <Command.Item className={item} onSelect={() => run(() => askAssistant("__jd__"))}>
             <FileSearch className="size-4" /> Match a job description
