@@ -1,13 +1,13 @@
-import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDownToLine } from "lucide-react";
 import {
   awardOf, eventOf, evidenceBySkill, liveProjects, orgOf, person, principles, projectHref, projectOf, projects, projectsForRole, rankedSkills, roleOf, roles, skillOf,
 } from "@/content/graph";
 import { groupLabels } from "@/content/skills";
 import { Interview } from "@/components/Interview";
-import { AskButton } from "@/components/AskButton";
 import { AskBar } from "@/components/AskLine";
 import { CommandPalette } from "@/components/CommandPalette";
-import { ContactButton, ContactDialog } from "@/components/ContactDialog";
+import { ContactDialog } from "@/components/ContactDialog";
+import { ContactPanel } from "@/components/ContactPanel";
 import { Experience, type RoleView } from "@/components/Experience";
 import { Leadership } from "@/components/Leadership";
 import { GitHubFeed } from "@/components/GitHubFeed";
@@ -17,8 +17,8 @@ import { Proof } from "@/components/Proof";
 import { Research } from "@/components/Research";
 import { Sidebar } from "@/components/Sidebar";
 import { SkillGraph, type SkillView } from "@/components/SkillGraph";
-import { MotionRoot, ScrollProgress, ScrollWords, SplitText } from "@/components/motion";
-import { CopyButton, Hydrated, Reveal, SectionHeader } from "@/components/ui";
+import { MotionRoot, ScrollProgress, ScrollWords } from "@/components/motion";
+import { Hydrated, Reveal, SectionHeader } from "@/components/ui";
 
 // Re-render at most hourly so the GitHub feed stays fresh without an API call per visit.
 export const revalidate = 3600;
@@ -54,6 +54,7 @@ export default function Home() {
     return {
       id: r.id,
       title: r.title,
+      headline: r.headline,
       org: org.name,
       location: org.location,
       start: r.start,
@@ -91,31 +92,31 @@ export default function Home() {
             <Proof />
           </section>
 
-          <section id="impact" aria-label="Leadership at Saayam For All" className="mt-28 scroll-mt-16">
+          <section id="impact" aria-label="Leadership at Saayam For All" className="mt-36 scroll-mt-16">
             <SectionHeader
               eyebrow="Leadership"
-              title="Leading the GenAI team at Saayam"
-              intro="These numbers are counted from public GitHub, and each one links to its source."
+              title="The app told India to call *911.* I fixed that."
+              intro="It was one of my first pull requests at Saayam For All, a volunteer nonprofit. Today I lead its GenAI team. Every number below opens the GitHub record it came from."
             />
             <Leadership />
           </section>
 
-          <section id="approach" aria-label="How I build" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Approach" title="How I work" />
+          <section id="approach" aria-label="How I build" className="mt-36 scroll-mt-16">
+            <SectionHeader eyebrow="Approach" title="I don't take an AI's *word* for it." />
             <Principles items={principleViews} />
           </section>
 
-          <section id="work" aria-label="Selected work" className="mt-28 scroll-mt-16">
+          <section id="work" aria-label="Selected work" className="mt-36 scroll-mt-16">
             <SectionHeader
               eyebrow="Selected work"
-              title="Projects"
-              intro={`${liveProjects.length} of these ${projects.length} are live, so open one. Some run on free hosting and need a moment to wake.`}
+              title={`${projects.length} builds. *${liveProjects.length} are live,* so go try to break one.`}
+              intro="Each card says what I built myself and who I built it with. Some run on free hosting and take a moment to wake up."
             />
             <Projects items={projectViews} />
           </section>
 
-          <section id="experience" aria-label="Experience" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Experience" title="Where I've worked" />
+          <section id="experience" aria-label="Experience" className="mt-36 scroll-mt-16">
+            <SectionHeader eyebrow="Experience" title="50+ enterprise clients relied on it. It *stayed up.*" />
             <Experience roles={roleViews} />
             <Reveal className="mt-6">
               <a href={person.resume} download className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
@@ -124,50 +125,28 @@ export default function Home() {
             </Reveal>
           </section>
 
-          <section id="skills" aria-label="Skills" className="mt-28 scroll-mt-16">
+          <section id="skills" aria-label="Skills" className="mt-36 scroll-mt-16">
             <SectionHeader
               eyebrow="Skills"
-              title="What I've used, and where"
-              intro="Pick a skill to see the job or project behind it."
+              title="Pick a skill. I'll show you *where I used it.*"
             />
             <Reveal>
               <SkillGraph skills={skillViews} />
             </Reveal>
           </section>
 
-          <section id="research" aria-label="Research" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Research" title="Thesis and papers" intro="A thesis with its limits written down, and two published papers." />
+          <section id="research" aria-label="Research" className="mt-36 scroll-mt-16">
+            <SectionHeader eyebrow="Research" title="*38 times* fewer false alarms, and the fine print." intro="My master's thesis with its limits in plain sight, plus two published papers." />
             <Research />
           </section>
 
-          <section id="shipping" aria-label="Recently shipped" className="mt-28 scroll-mt-16">
-            <SectionHeader eyebrow="Shipping" title="Recent code" intro="Live from GitHub, refreshed hourly." />
+          <section id="shipping" aria-label="Recently shipped" className="mt-36 scroll-mt-16">
+            <SectionHeader eyebrow="Shipping" title="What I pushed *lately.*" intro="Straight from GitHub, refreshed every hour." />
             <GitHubFeed profile={person.links.github} />
           </section>
 
-          <section id="contact" aria-label="Contact" className="mt-28 scroll-mt-16">
-            <Reveal>
-              <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-7 sm:p-10">
-                <p className="text-sm font-medium text-accent">Contact</p>
-                <SplitText text="Hiring for backend, full-stack, or AI?" className="mt-3 max-w-md font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl" />
-                <p className="mt-3 max-w-md text-pretty text-muted">Email me, or interview my AI first and bring me the hard questions.</p>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  <a
-                    href={`mailto:${person.email}?subject=${encodeURIComponent("Opportunity for Sameer Nagar")}`}
-                    className="flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90 active:scale-[0.98]"
-                  >
-                    <Mail className="size-4" /> {person.email}
-                  </a>
-                  <AskButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
-                    Interview my AI
-                  </AskButton>
-                  <ContactButton className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:bg-surface-2">
-                    More ways to reach me <ArrowUpRight className="size-3.5" />
-                  </ContactButton>
-                </div>
-                <CopyButton value={person.email} label="copy email" className="mt-2 flex min-h-10 items-center gap-1.5 font-mono text-xs text-muted transition hover:text-fg" />
-              </div>
-            </Reveal>
+          <section id="contact" aria-label="Contact" className="mt-36 scroll-mt-16">
+            <ContactPanel />
           </section>
 
           <footer className="mt-16 text-sm text-faint">

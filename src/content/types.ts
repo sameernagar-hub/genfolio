@@ -19,6 +19,8 @@ export type Role = {
   current?: boolean;
   timeline?: boolean; // false = shown as a credential, not in the experience list
   summary: string;
+  /** One line on what this role proves, shown large on the card. */
+  headline: string;
   impact: string[]; // 2-3 short chips shown before the role is expanded
   highlights: { text: string; skills: string[] }[]; // skills -> Skill.id
   projects?: string[]; // -> Project.id

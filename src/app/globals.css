@@ -76,6 +76,10 @@ body {
   padding-inline: 0.06em;
 }
 
+/* Section headings draw their highlighter stroke once the words have landed. */
+.marker-draw { transition: background-size 0.7s cubic-bezier(0.65, 0, 0.2, 1); }
+.marker-draw[data-off] { background-size: 0% 38%; transition: none; }
+
 /* Until hydration, never let an animation's starting state hide server-rendered
    content (slow phones, cold starts, crawlers). Motion takes over afterwards. */
 html:not(.hydrated) [style*="opacity:0"] {
@@ -134,3 +138,11 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* The Interview fills the screen; its own content animates, so the dialog box itself stays plain. */
 .interview::backdrop { background: transparent; }
+
+/* Scroll-driven pieces rest in their finished state without motion or without scripts. */
+@media (prefers-reduced-motion: reduce) {
+  [data-scrub] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+@media (scripting: none) {
+  [data-scrub] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}

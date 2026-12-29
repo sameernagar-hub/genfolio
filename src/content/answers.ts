@@ -65,3 +65,25 @@ export const straightAnswers: StraightAnswer[] = [
       "On the thesis benchmark the false-positive rate fell from 0.886 to 0.023, at 0.847 accuracy. That is about 38 times fewer false alarms, and it comes with limits:\n\n- The benchmark is a synthetic log with a deliberate shift, not live production traffic.\n- The dataset has no real host ids, so \"cross-host\" uses proxy groups.\n- The baseline learned from normal logs only, while the new model also saw labelled attacks. Part of the gain may come from that.\n\nThe [code and evaluation scripts are public](https://github.com/sameernagar-hub/anomaly-detection-workbench).",
   },
 ];
+
+/**
+ * One line per topic on why the facts matter to someone hiring. Added to every
+ * offline answer; the live model is told to do the same. Each line has to follow
+ * from facts already in the portfolio.
+ */
+const vouches: [RegExp, string][] = [
+  [/emergency|\b911\b|\b988\b/, "a wrong number here could cost someone help. He treated it as a safety bug, fixed the cause, and tied it to tests so it stays fixed."],
+  [/verif|prove|fact.?check|legit|receipts/, "you don't have to trust the summary. Open any link and read the work itself."],
+  [/sponsor|visa|\bopt\b|authori[sz]|citizen|relocat|remote|onsite/, "he can start now, and he's open to relocating and working onsite."],
+  [/\b(ai|chatgpt|claude|copilot|cursor)\b.*\b(write|wrote|written|built?|code)/, "he tells you up front, and the tests and commit history are there to check."],
+  [/alone|solo|team|co-?built|credit/, "he names his own part and credits everyone else, so you know exactly what you're hiring."],
+  [/thesis|research|paper|publication|0\.023|0\.886|38/, "he publishes the limits beside the result, so you know how far to trust the number."],
+  [/making things up|making stuff up|hallucinat|honest|guardrail|\beval/, "he builds the check along with the feature, which is what an AI product needs before real users touch it."],
+  [/kafka|backend|java|spring|\bapis?\b|distributed|systems|uptime|unthinkable/, "he has kept enterprise systems running after launch, not only built them."],
+  [/live|demo|project|built|build/, "you can open the work and try it before you ever talk to him."],
+  [/salesforce|apex|agentforce/, "five certifications and client work behind them, in the same person who ships the backend."],
+  [/lead|led|mentor|saayam|manage|review/, "he does the work himself and makes other engineers' work better, and both are on the public record."],
+];
+const DEFAULT_VOUCH = "he brings production backend experience and shipped AI work together, and leads a team while doing it.";
+
+export const vouchFor = (question: string) => vouches.find(([re]) => re.test(question.toLowerCase()))?.[1] ?? DEFAULT_VOUCH;

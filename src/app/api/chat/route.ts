@@ -1,6 +1,7 @@
 import { BUSY_NOTE, isInjection, leaks, localAnswer, REFUSE_INSTRUCTIONS, refusal, SYSTEM_INSTRUCTION, type ChatTurn } from "@/lib/assistant";
+import { isPrepared } from "@/content/interview";
 import { answerCache } from "@/lib/cache";
-import { providers } from "@/lib/llm";
+import { coolDown, isCooling, providers } from "@/lib/llm";
 import { checkRate, clientKey } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -16,6 +17,13 @@ const plain = (body: BodyInit, mode: string) =>
   new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Assistant-Mode": mode, "Cache-Control": "no-store" } });
 
 export async function POST(req: Request) {
+  const body = (await req.json().catch(() => ({}))) as { message?: unknown; history?: unknown; kind?: unknown };
+  const message = typeof body?.message === "string" ? body.message.trim().slice(0, MAX_MESSAGE) : "";
+  if (!message) return Response.json({ error: "Message is required." }, { status: 400 });
+
+  // The page's own suggested questions are answered from the portfolio: no model call, no quota.
+  if (isPrepared(message)) return plain(localAnswer(message), "prepared");
+
   const rate = checkRate(clientKey(req.headers));
   if (!rate.ok) {
     return Response.json(
@@ -24,10 +32,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const body = (await req.json().catch(() => ({}))) as { message?: unknown; history?: unknown };
-  const message = typeof body.message === "string" ? body.message.trim().slice(0, MAX_MESSAGE) : "";
-  if (!message) return Response.json({ error: "Message is required." }, { status: 400 });
-
+  const job = body.kind === "job";
   const history: ChatTurn[] = Array.isArray(body.history)
     ? body.history
         .filter((t): t is ChatTurn => !!t && typeof t === "object" && typeof (t as ChatTurn).content === "string")
@@ -38,7 +43,7 @@ export async function POST(req: Request) {
     : [];
 
   // Injection, off-topic, salary, comparison, and personal asks are refused before any model call.
-  const blocked = refusal(message);
+  const blocked = refusal(message, job);
   if (blocked) return plain(blocked, "guard");
 
   // Fresh questions (no history) are cached: the starter prompts repeat a lot and model quota is small.
@@ -50,11 +55,11 @@ export async function POST(req: Request) {
 
   const live = providers();
 
-  // Try each configured provider until one produces output.
-  for (const provider of live) {
+  // Try each configured provider until one produces output. One that just ran out of quota is skipped.
+  for (const provider of live.filter((p) => !isCooling(p.name))) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-    const tokens = provider.stream({ system: SYSTEM_INSTRUCTION, history, message, signal: controller.signal });
+    const tokens = provider.stream({ system: SYSTEM_INSTRUCTION, history, message: job ? `Match Sameer to this job description:\n\n${message}` : message, signal: controller.signal });
 
     // Read the opening before committing to this provider, so a failure can still fall through
     // and a leaked prompt never reaches the browser.
@@ -72,6 +77,7 @@ export async function POST(req: Request) {
       if (!head.trim()) throw new Error("empty response");
     } catch (err) {
       clearTimeout(timeout);
+      coolDown(provider.name, err);
       console.error(`chat: ${provider.name} (${provider.model}) failed, trying next`, err);
       continue;
     }
@@ -115,6 +121,7 @@ export async function POST(req: Request) {
         } catch (err) {
           clearTimeout(timeout);
           console.error(`chat: ${provider.name} stream interrupted`, err);
+          ctrl.enqueue(encoder.encode("\n\n_The answer was cut short. Ask again to get the rest._"));
           ctrl.close();
         }
       },
@@ -127,5 +134,5 @@ export async function POST(req: Request) {
   }
 
   // No provider configured, or all of them failed (rate limit, outage): answer from the graph.
-  return plain((live.length ? BUSY_NOTE : "") + localAnswer(message), live.length ? "local:busy" : "local");
+  return plain((live.length ? BUSY_NOTE : "") + localAnswer(message, job), live.length ? "local:busy" : "local");
 }

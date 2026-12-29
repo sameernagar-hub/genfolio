@@ -133,7 +133,7 @@ test("AI context carries the Saayam record and the confidence key", () => {
 
 test("verification answers claim by claim with confidence and receipts", () => {
   const out = localAnswer("Can you verify his Saayam contributions?");
-  assert.equal(out, verificationReport());
+  assert.ok(out.startsWith(verificationReport()));
   assert.match(out, /Overall confidence: High/);
   assert.match(out, /\[PR #175\]\(https:\/\/github\.com\/saayam-for-all\/ai\/pull\/175\)/);
   assert.match(out, /From resume/);

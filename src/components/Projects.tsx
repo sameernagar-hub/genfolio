@@ -44,10 +44,10 @@ function Card({ p, wide }: { p: ProjectView; wide: boolean }) {
           </div>
         </div>
 
-        <h3 className={`mt-2 font-semibold tracking-tight ${wide ? "text-3xl" : "text-xl"}`}>{p.name}</h3>
+        <h3 className={`mt-2 font-display font-extrabold tracking-tight ${wide ? "text-4xl sm:text-5xl" : "text-2xl"}`}>{p.name}</h3>
         <p className="mt-1 text-pretty text-muted">{p.tagline}</p>
 
-        <p className="mt-4 border-l-2 border-accent pl-3 text-[15px] leading-snug font-medium text-pretty">{p.mine}</p>
+        <p className="mt-4 text-[15px] leading-snug font-medium text-pretty">{p.mine}</p>
 
         {p.team && (
           <p className="mt-3 flex gap-2 text-[13px] leading-snug text-muted">
@@ -171,7 +171,7 @@ export function Projects({ items }: { items: ProjectView[] }) {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-4 sm:grid-cols-2">
+      <motion.div layout className="grid gap-4 overflow-x-clip sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p, i) => {
             const wide = filter === "All" && i === 0;
@@ -179,10 +179,11 @@ export function Projects({ items }: { items: ProjectView[] }) {
               <motion.article
                 key={p.id}
                 layout
-                initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 56, x: wide ? 0 : i % 2 ? -20 : 20 }}
+                whileInView={{ opacity: 1, y: 0, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className={wide ? "sm:col-span-2" : ""}
               >
                 <Card p={p} wide={wide} />

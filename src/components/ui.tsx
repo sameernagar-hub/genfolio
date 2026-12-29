@@ -12,7 +12,8 @@ export function askAssistant(prompt?: string, from?: Element | null) {
   window.dispatchEvent(new CustomEvent("assistant:ask", { detail: { prompt, rect } }));
 }
 
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+/** Brings content in as it scrolls into view, from below or from one side. */
+export function Reveal({ children, delay = 0, from = "below", className }: { children: ReactNode; delay?: number; from?: "below" | "left" | "right"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const state = useEntrance(ref);
   return (
@@ -20,8 +21,8 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
       ref={ref}
       className={className}
       initial={false}
-      animate={state === "hidden" ? { opacity: 0, y: 18, filter: "blur(6px)" } : { opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={state === "reveal" ? { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
+      animate={state === "hidden" ? { opacity: 0, y: from === "below" ? 40 : 0, x: from === "left" ? -48 : from === "right" ? 48 : 0 } : { opacity: 1, y: 0, x: 0 }}
+      transition={state === "reveal" ? { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
     >
       {children}
     </motion.div>
@@ -75,7 +76,7 @@ export function CopyButton({ value, label, className = "" }: { value: string; la
       className={className}
       aria-label={`Copy ${label ?? value}`}
     >
-      {done ? <Check className="size-4 text-ok" /> : <Copy className="size-4" />}
+      {done ? <Check className="size-4" /> : <Copy className="size-4" />}
       <span aria-live="polite">{done ? "Copied" : (label ?? value)}</span>
     </button>
   );
@@ -83,10 +84,10 @@ export function CopyButton({ value, label, className = "" }: { value: string; la
 
 export function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: ReactNode }) {
   return (
-    <Reveal className="mb-8 max-w-2xl">
+    <Reveal className="mb-10 max-w-2xl">
       <p className="text-sm font-medium text-accent">{eyebrow}</p>
-      <SplitText text={title} className="mt-3 font-display text-3xl font-bold tracking-tight text-balance sm:text-[2.6rem] sm:leading-[1.08]" />
-      {intro && <p className="mt-4 text-pretty text-muted">{intro}</p>}
+      <SplitText text={title} className="mt-3 font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl sm:leading-[1.05]" />
+      {intro && <p className="mt-4 text-lg text-pretty text-muted">{intro}</p>}
     </Reveal>
   );
 }

@@ -23,7 +23,7 @@ Some engineers' best work is real but invisible: reviews and merges in an organi
 | | |
 |---|---|
 | **Evidence** | Public work links to its PR, repo, demo or paper. Anything from the resume alone says so. |
-| **Interview** | Ask the AI a question. The matching pull requests and projects appear beside its answer. |
+| **Interview** | Ask the AI a question. The matching pull requests and projects appear beside its answer, and every answer keeps its own tab. |
 | **Match** | Paste a job description and see each named skill beside the work behind it, gaps included. |
 | **Verify** | "Verify this" returns each claim's confidence and its proof. |
 | **One source** | The page and the AI read the same files, and tests check that the numbers agree. |

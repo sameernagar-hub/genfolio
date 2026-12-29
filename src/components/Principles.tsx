@@ -1,75 +1,49 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef } from "react";
 
 export type PrincipleView = { id: string; title: string; line: string; proof: { label: string; note: string; href?: string }[] };
 
-/** Numbered manifesto. Hover (or tap) a line to see the work that backs it. */
+/** Cards that pin and stack as you scroll, each with the work that backs it. */
 export function Principles({ items }: { items: PrincipleView[] }) {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.2", "end 0.7"] });
   return (
-    <ol className="divide-y divide-line border-y border-line">
-      {items.map((p, i) => {
-        const on = active === i;
-        return (
-          <motion.li
-            key={p.id}
-            initial={reduce ? false : { opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={() => setActive(i)}
-            onFocus={() => setActive(i)}
-            onClick={() => setActive(i)}
-            tabIndex={0}
-            className="group cursor-default py-5 outline-none"
-          >
-            <div className="flex items-baseline gap-4">
-              <span className={`font-mono text-xs transition-colors ${on ? "text-accent" : "text-faint"}`}>0{i + 1}</span>
-              <h3 className={`text-2xl font-semibold tracking-tight transition-colors sm:text-[1.7rem] ${on ? "text-fg" : "text-faint group-hover:text-muted"}`}>
-                {p.title}
-              </h3>
-            </div>
-            <motion.div
-              initial={false}
-              animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden pl-9"
-            >
-              <p className="pt-2 text-pretty text-muted">{p.line}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {p.proof.map((pr) => {
-                  const body = (
-                    <>
-                      <span className="font-medium text-fg">{pr.label}</span>
-                      <span className="text-faint">· {pr.note}</span>
-                      {pr.href && <ArrowUpRight className="size-3 text-faint" />}
-                    </>
-                  );
-                  return pr.href ? (
-                    <a
-                      key={pr.label + pr.note}
-                      href={pr.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs transition hover:border-accent"
-                    >
-                      {body}
-                    </a>
-                  ) : (
-                    <span key={pr.label + pr.note} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs">
-                      {body}
-                    </span>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.li>
-        );
-      })}
+    <ol ref={ref} className="space-y-5">
+      {items.map((p, i) => (
+        <Card key={p.id} p={p} i={i} n={items.length} progress={scrollYProgress} />
+      ))}
     </ol>
+  );
+}
+
+function Card({ p, i, n, progress }: { p: PrincipleView; i: number; n: number; progress: MotionValue<number> }) {
+  const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - 1 - i) * 0.018]);
+  return (
+    <li className="sticky" style={{ top: `calc(5rem + ${i * 0.75}rem)` }}>
+      <motion.div data-scrub style={{ scale }} className="min-h-72 origin-top rounded-xl border border-line bg-surface p-6 sm:min-h-60 shadow-[0_-12px_24px_-16px_rgb(0_0_0/0.45)] sm:p-8">
+        <h3 className="font-display text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">{p.title}</h3>
+        <p className="mt-3 max-w-prose text-pretty text-muted">{p.line}</p>
+        <ul className="mt-5 space-y-1">
+          {p.proof.map((pr) => (
+            <li key={pr.label + pr.note} className="text-sm">
+              {pr.href ? (
+                <a href={pr.href} target="_blank" rel="noreferrer" className="group inline-flex min-h-10 items-center gap-1.5 text-muted transition hover:text-fg">
+                  <span className="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4">{pr.label}</span>
+                  {pr.note} <ArrowUpRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              ) : (
+                <span className="inline-flex min-h-10 items-center gap-1.5 text-muted">
+                  <span className="font-medium text-fg">{pr.label}</span>
+                  {pr.note}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </li>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { useRef, useState } from "react";
 import { Reveal } from "./ui";
 
 export type RoleView = {
   id: string;
   title: string;
+  headline: string;
   org: string;
   location: string;
   start: string;
@@ -23,8 +24,13 @@ export type RoleView = {
 export function Experience({ roles }: { roles: RoleView[] }) {
   const [open, setOpen] = useState<string | null>(null);
 
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.6"] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+
   return (
-    <ol className="relative space-y-3 before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-px before:bg-line">
+    <ol ref={ref} className="relative space-y-4 before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-px before:bg-line">
+      <motion.li aria-hidden role="presentation" data-scrub style={{ scaleY: drawn }} className="absolute top-3 bottom-3 left-[10px] w-[3px] origin-top list-none rounded-full bg-gold" />
       {roles.map((r, i) => {
         const isOpen = open === r.id;
         return (
@@ -43,10 +49,11 @@ export function Experience({ roles }: { roles: RoleView[] }) {
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 className="text-lg font-semibold tracking-tight">{r.title}</h3>
+                      <h3 className="font-semibold tracking-tight">{r.title}</h3>
                       <span className="text-muted">{r.org}</span>
                     </div>
-                    <p className="mt-1 font-mono text-xs text-faint">
+                    <p className="mt-2 font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-[1.7rem]">{r.headline}</p>
+                    <p className="mt-2 font-mono text-xs text-faint">
                       {r.start} – {r.end} · {r.location}
                     </p>
                     <motion.ul

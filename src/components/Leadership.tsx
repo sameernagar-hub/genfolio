@@ -1,10 +1,10 @@
 "use client";
 
 import { ArrowUpRight, BadgeCheck, ShieldCheck } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { confidenceLabel, saayam, SEARCH } from "@/content/saayam";
-import { Activity } from "./Activity";
+import { EmergencyFix } from "./EmergencyFix";
 import { CountUp } from "./motion";
 import { askAssistant, Panel, Reveal } from "./ui";
 
@@ -13,12 +13,13 @@ const ext = { target: "_blank", rel: "noreferrer" } as const;
 /** Saayam For All: the GenAI leadership record, every number linked to its receipt. */
 export function Leadership() {
   const [ring, setRing] = useState<string | null>(null);
-  const reduce = useReducedMotion();
   const rings = saayam.rings;
   const n = rings.length;
 
   return (
     <div className="space-y-6">
+      <EmergencyFix />
+
       {/* Role card */}
       <Reveal>
         <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 sm:p-8">
@@ -54,7 +55,7 @@ export function Leadership() {
             <Reveal key={s.label} delay={i * 0.04} className="bg-surface">
               <li>
                 <a href={s.href} {...ext} className="group block h-full px-4 py-5 transition hover:bg-surface-2">
-                  <p className="flex items-start justify-between gap-2 font-mono text-2xl font-semibold tracking-tight">
+                  <p className="flex items-start justify-between gap-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
                     <CountUp value={s.value} />
                     <ArrowUpRight className="size-3.5 text-faint opacity-0 transition group-hover:opacity-100" />
                   </p>
@@ -66,13 +67,11 @@ export function Leadership() {
         </ul>
       </div>
 
-      <Activity />
-
       {/* Radius of impact */}
       <Reveal>
         <div className="@container rounded-xl border border-line bg-surface p-5 sm:p-7">
-          <p className="text-sm font-medium text-accent">Radius of impact</p>
-          <p className="mt-2 text-sm text-muted">From me to the people the platform serves. Hover or tap a ring.</p>
+          <p className="text-sm font-medium text-accent">Who the work reaches</p>
+          <p className="mt-2 text-sm text-muted">It starts with one fix and ends with someone asking for help. Hover or tap a ring.</p>
           <div className="mt-5 grid items-center gap-6 @xl:grid-cols-[minmax(0,220px)_1fr]">
             <svg viewBox="0 0 240 240" className="mx-auto w-full max-w-[220px]" role="img" aria-label="Concentric rings from Sameer out to the people the platform serves">
               {[...rings].reverse().map((r, ri) => {
@@ -85,10 +84,10 @@ export function Leadership() {
                     cx="120"
                     cy="120"
                     r={radius}
-                    initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.08 * i, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ scale: 0, opacity: 0 }}
+                    whileInView={{ scale: active ? 1.04 : 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ delay: ring ? 0 : 0.16 * i, duration: ring ? 0.25 : 0.8, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       transformOrigin: "120px 120px",
                       cursor: "pointer",
@@ -141,9 +140,9 @@ export function Leadership() {
       </Reveal>
 
       {/* Case studies: problem -> what he did -> outcome -> receipts */}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 overflow-x-clip sm:grid-cols-2">
         {saayam.cases.map((c, i) => (
-          <Reveal key={c.id} delay={i * 0.05}>
+          <Reveal key={c.id} from={i % 2 ? "right" : "left"}>
             <Panel className="flex h-full flex-col p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] px-2.5 py-0.5 font-mono text-[11px] text-accent">{c.tag}</span>
@@ -151,7 +150,7 @@ export function Leadership() {
                   <BadgeCheck className="size-3.5 text-ok" /> verified
                 </span>
               </div>
-              <h4 className="mt-3 font-semibold tracking-tight text-balance">{c.title}</h4>
+              <h4 className="mt-3 font-display text-xl leading-snug font-bold tracking-tight text-balance">{c.title}</h4>
               <dl className="mt-3 space-y-2 text-sm">
                 {(
                   [

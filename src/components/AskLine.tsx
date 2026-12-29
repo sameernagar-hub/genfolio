@@ -27,13 +27,17 @@ export function AskLine({ section }: { section: string }) {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={line}
-            initial={{ y: 28, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -28, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="col-start-1 row-start-1 font-display text-2xl leading-[1.15] font-bold tracking-tight text-balance"
+            initial="hidden"
+            animate="show"
+            exit={{ opacity: 0, y: -28, transition: { duration: 0.25 } }}
+            transition={{ staggerChildren: 0.05 }}
+            className="col-start-1 row-start-1 font-display text-2xl leading-[1.15] font-bold tracking-tight text-balance sm:text-[1.7rem]"
           >
-            {line}
+            {line.split(" ").map((w, i) => (
+              <motion.span key={i} variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="inline-block whitespace-pre">
+                {w}{" "}
+              </motion.span>
+            ))}
           </motion.span>
         </AnimatePresence>
       </span>

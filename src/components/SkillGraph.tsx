@@ -29,13 +29,14 @@ export function SkillGraph({ skills }: { skills: SkillView[] }) {
     <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
       <div className="space-y-5">
         {groups.map(([group, items]) => (
-          <div key={group}>
+          <motion.div key={group} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} transition={{ staggerChildren: 0.035 }}>
             <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-faint">{group}</p>
             <div className="flex flex-wrap gap-1.5">
               {items.map((s) => {
                 const on = s.id === active;
                 return (
-                  <button
+                  <motion.button
+                    variants={{ hidden: { opacity: 0, y: 18, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     key={s.id}
                     onClick={() => setActive(s.id)}
                     onMouseEnter={() => setActive(s.id)}
@@ -50,11 +51,11 @@ export function SkillGraph({ skills }: { skills: SkillView[] }) {
                         <span key={i} className={`h-2.5 w-0.5 rounded-full ${on ? "bg-accent" : "bg-faint/60"}`} style={{ opacity: 0.4 + (0.6 * (i + 1)) / Math.min(max, 5) }} />
                       ))}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
@@ -63,10 +64,10 @@ export function SkillGraph({ skills }: { skills: SkillView[] }) {
           <AnimatePresence mode="wait">
             {current && (
               <motion.div key={current.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
-                <p className="font-mono text-xs text-faint">evidence for</p>
-                <h3 className="mt-1 text-2xl font-semibold tracking-tight">{current.label}</h3>
+                <p className="font-mono text-xs text-faint">where I used</p>
+                <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight">{current.label}</h3>
                 <p className="mt-1 text-sm text-muted">
-                  {current.weight} independent source{current.weight === 1 ? "" : "s"}
+                  {current.weight} piece{current.weight === 1 ? "" : "s"} of work behind it
                 </p>
                 <ul className="mt-5 space-y-3">
                   {current.evidence.slice(0, 6).map((e, i) => {

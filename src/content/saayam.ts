@@ -75,16 +75,6 @@ export const saayam = {
     { value: "7.1k", label: "lines added in my own 9 feature and fix PRs", href: SEARCH.authored },
   ] satisfies ImpactStat[],
 
-  /** Activity by month (UTC), counted from the same record. `own` leaves out a PR that only merged dev into a branch. */
-  activity: {
-    months: ["Aug", "Sep", "Oct", "Nov", "Dec"],
-    series: [
-      { id: "own", label: "My own PRs merged", values: [7, 2, 0, 0, 0] },
-      { id: "reviews", label: "Reviews I submitted", values: [0, 0, 17, 34, 35] },
-      { id: "merges", label: "Teammates' PRs I merged", values: [0, 1, 6, 7, 22] },
-    ],
-  },
-
   /** Radius of impact, innermost first. */
   rings: [
     { id: "self", label: "Sameer", size: "", detail: "Scope the work, take the hardest production bugs, review and merge." },
@@ -98,7 +88,7 @@ export const saayam = {
     {
       id: "emergency",
       tag: "P0 · Safety",
-      title: "Emergency Contacts showed India users US numbers",
+      title: "The app gave people in India US emergency numbers",
       problem: "People in India were offered 911 and 988, and the service sometimes failed with a 502.",
       did: "Rebuilt resolution so numbers stay inside the requested country, never return empty, and fail safely.",
       outcome: "Fixed and merged; a contributor later moved the numbers to S3 with a backup copy, which I reviewed and approved.",
@@ -108,7 +98,7 @@ export const saayam = {
     {
       id: "tests",
       tag: "Foundation",
-      title: "Gave the GenAI services a test suite that runs",
+      title: "Every fix was a guess, so I built the test suite",
       problem: "The repo had no runnable regression suite, so every fix was a guess.",
       did: "Made the suite runnable, classified and documented; it caught and fixed two router defects on day one.",
       outcome: "The team has since grown it to 1,593 passing tests. CI blocks a merge to dev below 90% coverage.",
@@ -118,7 +108,7 @@ export const saayam = {
     {
       id: "more-info",
       tag: "P1 · Reliability",
-      title: "Made More Information chat answer the real question",
+      title: "The chat kept answering the wrong question",
       problem: "The chat depended on the database, failed with an unusable error, and answered the original request instead of the follow-up.",
       did: "Removed the database dependency, rebuilt the lookup from the real schema after a DB rename, and fixed follow-up routing.",
       outcome: "Four merged PRs; the chat answers what the person actually asked, and fails honestly when it can't.",
@@ -128,7 +118,7 @@ export const saayam = {
     {
       id: "predict",
       tag: "MVP · Ship to close",
-      title: "Took a volunteer's fix from PR to production-verified",
+      title: "Took a volunteer's fix all the way to production",
       problem: "Predict Category returned “General” three times for clear requests like “Need help gardening”.",
       did: "Scoped the issue, reviewed the volunteer fix, updated it with dev, re-ran CI on the pinned Python, merged, deployed and tested it live.",
       outcome: "Issue closed with seven acceptance criteria, each linked to its evidence.",

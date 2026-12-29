@@ -50,7 +50,7 @@ export function Sidebar({ nowLabel, liveCount }: { nowLabel: string; liveCount: 
           {person.name}
         </motion.h1>
         <motion.p {...rise(0.1)} className="mt-3 text-xl font-medium tracking-tight sm:text-2xl">
-          Backend and AI engineer.
+          Backend and AI engineer. I ship it, test it, and stay for the bugs.
         </motion.p>
 
         <motion.div {...rise(0.15)} className="mt-6">

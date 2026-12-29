@@ -10,6 +10,7 @@ export const roles: Role[] = [
     current: true,
     summary:
       "Lead the GenAI team of a volunteer-run nonprofit that connects people who need help with volunteers: set its priorities, scope the work volunteers own, review and merge what ships, and fix the hardest production problems myself.",
+    headline: "Leading the GenAI team, and still fixing its hardest bugs.",
     impact: ["54 PRs reviewed · 28 contributors", "36 PRs merged", "P0 safety fix shipped"],
     highlights: [
       {
@@ -57,6 +58,7 @@ export const roles: Role[] = [
     start: "Jul 2026",
     end: "Aug 2026",
     summary: "Research internship on open-source US consumer tax and bookkeeping tooling and its programmatic integration surfaces.",
+    headline: "Found which open bookkeeping tools can really work as an API.",
     impact: ["4 platforms evaluated", "+20% data interchange", "Open-sourced"],
     highlights: [
       {
@@ -78,6 +80,7 @@ export const roles: Role[] = [
     start: "Aug 2024",
     end: "May 2026",
     summary: "Taught Operating Systems all four semesters, first as a student mentor and then as a Teaching Associate.",
+    headline: "Taught operating systems to 100+ students, four semesters running.",
     impact: ["100+ students", "4 semesters of OS"],
     highlights: [
       {
@@ -94,6 +97,7 @@ export const roles: Role[] = [
     start: "Nov 2021",
     end: "May 2024",
     summary: "Shipped client-facing enterprise products end to end, from design through production support.",
+    headline: "Kept 50+ enterprise clients online at 99.9% uptime.",
     impact: ["15+ production APIs", "99.9% uptime · 50+ clients", "−40% manual effort"],
     highlights: [
       {

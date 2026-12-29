@@ -147,7 +147,6 @@ export function graphAsContext(): string {
   saayam.stats.forEach((s) => lines.push(`- ${s.value} ${third(s.label)} (${s.href})`));
   lines.push("Radius of impact, innermost first:");
   saayam.rings.forEach((r) => lines.push(`- ${r.label}${r.size ? ` (${r.size})` : ""}: ${third(r.detail)}`));
-  lines.push(`Activity by month (${saayam.activity.months.join(", ")} 2026): ${saayam.activity.series.map((x) => `${third(x.label)} ${x.values.join(", ")}`).join("; ")}`);
   lines.push("Case studies:");
   saayam.cases.forEach((c) => lines.push(`- ${c.title}. Problem: ${c.problem} What he did: ${c.did} Outcome: ${third(c.outcome)} Receipts: ${c.receipts.map((r) => `${r.label} ${r.href}`).join("; ")}`));
   lines.push("Programs he scoped (volunteers did most of the building):");

@@ -57,9 +57,41 @@ export function openAiText(frame: string): string {
   }
 }
 
-async function failIfNotOk(res: Response, name: string) {
-  if (!res.ok || !res.body) throw new Error(`${name} ${res.status}: ${(await res.text().catch(() => "")).slice(0, 300)}`);
+export class ProviderError extends Error {
+  status: number;
+  retryAfter: number;
+  constructor(name: string, status: number, body: string, retryAfter = 0) {
+    super(`${name} ${status}: ${body.slice(0, 300)}`);
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
 }
+
+async function failIfNotOk(res: Response, name: string) {
+  if (res.ok && res.body) return;
+  const body = await res.text().catch(() => "");
+  // Groq sends a Retry-After header; Gemini puts "retryDelay": "34s" in the body.
+  const wait = Number(res.headers.get("retry-after")) || Number(body.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]) || 0;
+  throw new ProviderError(name, res.status, body, wait);
+}
+
+const cooling = new Map<ProviderName, number>();
+const MINUTE = 60_000;
+
+/**
+ * Remembers that a provider just failed, so the next visitors go straight to the
+ * fallback instead of waiting on (and spending) requests that can't succeed.
+ */
+export function coolDown(name: ProviderName, err: unknown, now = Date.now()): number {
+  const e = err instanceof ProviderError ? err : undefined;
+  const badKey = !!e && (e.status === 401 || e.status === 403 || /api.?key/i.test(e.message));
+  const dailyLimit = e?.status === 429 && /per.?day|\b(rpd|tpd)\b/i.test(e.message);
+  const ms = badKey || dailyLimit ? 60 * MINUTE : e?.status === 429 ? Math.min(Math.max(e.retryAfter * 1000, 20_000), 60 * MINUTE) : 15_000;
+  cooling.set(name, now + ms);
+  return ms;
+}
+
+export const isCooling = (name: ProviderName, now = Date.now()) => (cooling.get(name) ?? 0) > now;
 
 function gemini(key: string, model: string): Provider {
   return {

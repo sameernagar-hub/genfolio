@@ -1,5 +1,7 @@
 // What the page invites a visitor to ask. `line` finishes the sentence
-// "Ask my AI ..."; `prompt` is the question that gets sent.
+// "Ask my AI ..."; `prompt` is the question the Interview opens on. Nothing is
+// sent until the visitor asks for it, and every question in this file is answered
+// from the portfolio itself, so none of them costs a model request.
 
 import type { sections } from "../lib/site.ts";
 
@@ -31,3 +33,9 @@ export const questions = [
   openings.research.prompt,
   "What is his work authorization?",
 ];
+
+const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const ready = new Set([...questions, ...Object.values(openings).map((o) => o.prompt)].filter((q) => q !== JD).map(norm));
+
+/** True for the questions the page itself suggests. The server answers these without calling a model. */
+export const isPrepared = (q: string) => ready.has(norm(q));

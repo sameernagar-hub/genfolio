@@ -19,7 +19,7 @@ export const person = {
   now: "saayam", // -> Role.id
   /** One scroll-revealed line instead of an About essay. `*word*` = accent. */
   about:
-    "I build backends and AI tools, then I *test* whether they tell the truth. Today I lead the GenAI team at *Saayam*. Before that I kept production APIs running for *50+* enterprise clients. Where the work is public, it's *linked*.",
+    "I build backends that stay *up* and AI that has to *show* *its* *work*. I lead the GenAI team at *Saayam*. Before that I kept production running for *50+* enterprise clients at *99.9%* uptime. If it's public, I linked it. So *check* *me*.",
 };
 
 export const recruiter = {

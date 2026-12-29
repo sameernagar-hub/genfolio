@@ -57,7 +57,6 @@ export function ScrollProgress() {
 /** Words light up one by one as the paragraph scrolls through the viewport. `*word*` marks an accent. */
 export function ScrollWords({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
   return (
@@ -67,7 +66,7 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
         const word = raw.replace(/\*/g, "");
         const start = i / words.length;
         return (
-          <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]} accent={accent} still={!!reduce}>
+          <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]} accent={accent}>
             {word}
           </Word>
         );
@@ -76,10 +75,10 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
   );
 }
 
-function Word({ children, progress, range, accent, still }: { children: string; progress: MotionValue<number>; range: [number, number]; accent: boolean; still: boolean }) {
+function Word({ children, progress, range, accent }: { children: string; progress: MotionValue<number>; range: [number, number]; accent: boolean }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
-    <motion.span style={still ? undefined : { opacity }} className={accent ? "marker" : undefined}>
+    <motion.span data-scrub style={{ opacity }} className={accent ? "marker" : undefined}>
       {children}
     </motion.span>
   );
@@ -123,11 +122,18 @@ export function CountUp({ value, className = "" }: { value: string; className?: 
   );
 }
 
-/** Heading whose words rise in, staggered, when scrolled into view. */
+/** Heading whose words rise in when scrolled into view. `*words*` get a highlighter stroke drawn across them. */
 export function SplitText({ text, as: Tag = "h2", className = "" }: { text: string; as?: "h1" | "h2" | "h3" | "p"; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const state = useEntrance(ref, "-40px");
   const MotionTag = motion[Tag];
+  let marked = false;
+  const words = text.split(" ").map((raw) => {
+    if (raw.startsWith("*")) marked = true;
+    const word = { text: raw.replace(/\*/g, ""), marked };
+    if (/\*[.,?!]?$/.test(raw)) marked = false;
+    return word;
+  });
   return (
     <MotionTag
       ref={ref}
@@ -135,16 +141,17 @@ export function SplitText({ text, as: Tag = "h2", className = "" }: { text: stri
       initial={false}
       animate={state === "hidden" ? "hidden" : "show"}
       transition={{ staggerChildren: state === "reveal" ? 0.06 : 0 }}
-      aria-label={text}
+      aria-label={text.replace(/\*/g, "")}
     >
-      {text.split(" ").map((w, i) => (
+      {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
           <motion.span
-            className="inline-block"
+            className={`inline-block whitespace-pre ${w.marked ? "marker marker-draw" : ""}`}
+            data-off={state === "hidden" || undefined}
+            style={w.marked ? { transitionDelay: `${0.35 + i * 0.06}s` } : undefined}
             variants={{ hidden: { y: "110%", transition: { duration: 0 } }, show: { y: "0%", transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}
           >
-            {w}
-            {" "}
+            {i < words.length - 1 ? `${w.text} ` : w.text}
           </motion.span>
         </span>
       ))}
@@ -154,15 +161,14 @@ export function SplitText({ text, as: Tag = "h2", className = "" }: { text: stri
 
 /** Bar that grows to `pct` when it scrolls into view. */
 export function GrowBar({ pct, className = "" }: { pct: number; className?: string }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={`h-full rounded-full ${className}`}
-      initial={reduce ? false : { width: 0 }}
-      whileInView={{ width: `${pct}%` }}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-      style={reduce ? { width: `${pct}%` } : undefined}
+      style={{ width: `${pct}%`, originX: 0 }}
     />
   );
 }
