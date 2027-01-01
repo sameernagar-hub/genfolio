@@ -4,14 +4,15 @@ export const projects: Project[] = [
   {
     id: "regen",
     name: "REGEN",
-    tagline: "Open-source job engine that saves proof of every application",
+    tagline: "Sends job applications while you do something else, with proof of each one",
     year: "2026",
     category: "Platforms",
     mine: "Designed and built the whole engine: discovery, tailoring, apply workers, supervisor and web app.",
     hard: "Proving a submit really happened. A click isn't proof, so only a saved confirmation page counts.",
-    problem: "Job applications reward speed, and most auto-apply tools get it by inventing resume claims.",
+    problem: "Filling in job applications takes whole evenings, and most auto-apply tools save the time by inventing resume claims.",
     built: [
       "Dockerized engine that polls about 9,100 employer job boards, tailors one-page resumes only from a verified Fact Bank, and reads every PDF back through an ATS check before it is sent.",
+      "One user's runs, October 7 to December 31, 2026: 1,439 applications sent with saved proof, 15.1 per active hour in December, 90 on the best day. It does the applying and does not promise replies.",
       "A submit counts only when the confirmation page is saved. A supervisor resizes the worker fleet every 15 seconds from memory, CPU and page timeouts.",
       "Driven from your own AI client over MCP, with no API keys and no model spend.",
       "The public demo has a test drive: paste a resume, and a small NLP pipeline ranks live postings from 40 company boards. Nothing is saved, and the rest of the demo runs on synthetic data.",
